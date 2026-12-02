@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="jv"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petualangan Basa Jawa • Kancil Cerdik</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Javanese&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8e7;--cd:#fff;--tx:#23201a;--mu:#6b6455;--bd:#e6dcc3;--ac:#e8590c;--ok:#2b8a3e;--no:#c92a2a;--ib:#fff3bf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17140e;--cd:#241f15;--tx:#f4efe2;--mu:#b5ac97;--bd:#443b27;--ac:#ff922b;--ok:#69db7c;--no:#ff8787;--ib:#3d3410}}
+:root[data-theme="dark"]{--bg:#17140e;--cd:#241f15;--tx:#f4efe2;--mu:#b5ac97;--bd:#443b27;--ac:#ff922b;--ok:#69db7c;--no:#ff8787;--ib:#3d3410}
+*{box-sizing:border-box}html{height:100%}body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.jv{font-family:"Noto Serif Javanese","Noto Sans Javanese",serif;font-size:1.55em;line-height:2}
+main{max-width:760px;margin:0 auto;padding:14px 12px 50px}
+h1{margin:6px 0;font-size:1.7rem;text-align:center}.sub{text-align:center;color:var(--mu);margin:0 0 12px}
+.card{background:var(--cd);border:2px solid var(--bd);border-radius:16px;padding:14px;margin:12px 0}
+.bar{display:flex;justify-content:space-between;gap:8px;font-weight:700;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{border:3px solid var(--c);background:var(--cd);color:var(--tx);border-radius:16px;padding:12px;text-align:left;font:inherit;cursor:pointer;min-height:96px;transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}.tile b{color:var(--c);font-size:1.05rem}.tile .e{font-size:1.8rem;display:block}
+button,input,textarea,select{font:inherit;color:inherit}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:700;cursor:pointer;min-height:46px}
+.btn.g{background:transparent;color:var(--ac);border:2px solid var(--ac)}
+input[type=text],textarea,select{width:100%;padding:10px;border:2px solid var(--bd);border-radius:10px;background:var(--cd);margin:6px 0}
+.opt{display:block;width:100%;text-align:left;background:var(--cd);border:2px solid var(--bd);border-radius:12px;padding:10px 12px;margin:8px 0;cursor:pointer;min-height:46px}
+.opt.on{border-color:var(--ac);background:var(--ib)}.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 22%,var(--cd))}.opt.no{border-color:var(--no)}
+.pg{height:12px;background:var(--bd);border-radius:8px;overflow:hidden}.pg i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.fb{border-radius:12px;padding:10px 12px;margin:10px 0;animation:pop .35s}.fb.ok{background:color-mix(in srgb,var(--ok) 20%,var(--cd))}.fb.no{background:color-mix(in srgb,var(--no) 18%,var(--cd))}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.kp{display:flex;flex-wrap:wrap;gap:4px}.kp button{min-width:44px;min-height:44px;border:2px solid var(--bd);background:var(--cd);border-radius:8px;cursor:pointer}
+.kp.ps button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:52px;min-height:72px;padding:2px 4px}.kp.ps .jv{line-height:1.5}.kp small{font-size:.68rem;color:var(--mu);line-height:1}.kl{margin:10px 0 4px;font-size:.9rem}
+.pas{background:var(--ib);border-radius:10px;padding:10px;margin:8px 0;font-size:.95rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{border:1px solid var(--bd);padding:5px;text-align:left}.tw{overflow-x:auto}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.hide{display:none}.warn{background:var(--ib);border-radius:10px;padding:8px 10px;font-size:.9rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tab{border:2px solid var(--bd);background:var(--cd);border-radius:10px;padding:8px 12px;cursor:pointer;min-height:44px;font-weight:700}.tab.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:10px 0}.stat div{background:var(--cd);border:2px solid var(--bd);border-radius:12px;padding:8px;text-align:center;font-size:.8rem;color:var(--mu)}.stat b{display:block;font-size:1.5rem;color:var(--tx)}
+.lnk{background:none;border:0;padding:4px 0;color:var(--ac);font-weight:700;text-decoration:underline;cursor:pointer;text-align:left;min-height:32px}.sx{border-top:1px dashed var(--bd);padding:8px 0}
+</style></head><body><main id="app"></main>
+<script>
+const AK={"pitu": "ꦥꦶꦠꦸ", "s5": "ꦧꦸꦱꦿꦶꦠꦸꦏꦸꦮꦺꦴꦃꦥꦼꦭꦼꦩ꧀꧉", "s12A": "ꦆꦧꦸꦠꦸꦏꦸꦱꦥꦸ꧉", "s12B": "ꦄꦝꦶꦤꦸꦭꦶꦱ꧀ꦱꦸꦫꦠ꧀꧉", "s12C": "ꦱꦶꦩ꧀ꦧꦃꦚꦥꦸꦭꦠꦂ꧉", "s12D": "ꦥꦏ꧀ꦒꦸꦫꦸꦩꦕꦧꦸꦏꦸ꧉", "s13A": "ꦏꦺꦴꦥꦶ", "s13B": "ꦱꦥꦶ", "s13C": "ꦧꦸꦏꦸ", "s13D": "ꦏꦼꦧꦺꦴ", "s15": "ꦥꦏ꧀ꦥꦿꦶꦠꦸꦏꦸꦒꦼꦝꦁ꧉", "s19": "ꦱꦶꦩ꧀ꦧꦃꦩꦸꦤ꧀ꦝꦸꦠ꧀ꦒꦼꦝꦁ꧉", "s20": "ꦱꦿꦶꦭꦸꦔꦩꦼꦚꦁꦥꦱꦂ꧉", "s24": "ꦧꦥꦏ꧀ꦠꦸꦏꦸꦱꦥꦸ꧉", "s25": "ꦄꦝꦶꦏ꧀ꦩꦔꦤ꧀ꦱꦼꦒ꧉", "pa": "ꦥ", "s29": "ꦠꦿꦝꦶꦱꦶ", "s30": "ꦏꦿꦸꦥꦸꦏ꧀", "s34": "ꦥꦏ꧀ꦠꦿꦶꦚꦶꦫꦩ꧀ꦏꦼꦩ꧀ꦧꦁ꧉", "s35": "ꦢꦾꦃꦤꦸꦩ꧀ꦥꦏ꧀ꦱꦼꦥꦸꦂ꧉", "d1": "ꦢꦾꦃ", "d2": "ꦤꦸꦩ꧀ꦥꦏ꧀", "d3": "ꦱꦼꦥꦸꦂ"};
+const $=s=>document.querySelector(s),nz=s=>String(s||'').toLowerCase().replace(/[^a-zé]/g,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F=s=>esc(s).replace(/«(\w+)»/g,(m,k)=>'<span class="jv">'+AK[k]+'</span>');
+const TY={pg:['Pilihan Ganda','🎯','#1f6feb',2],pgk:['PG Kompleks','🧩','#2b8a3e',3],bs:['Bener–Salah','⚖️','#e8590c',2],jd:['Menjodhokake','🔗','#9c36b5',2],is:['Isian Cekak','✏️','#0c8599',3],ur:['Uraian (dinilai guru)','📜','#c2255c',5]};
+const PS={ts:['Tedhak Siten','Tedhak Siten iku tradhisi Jawa kanggo bayi umur pitung lapan, kira-kira wolung sasi. Tedhak tegese mudhun, siten asale saka siti kang tegese lemah. Bayi dituntun ngambah jadah warna pitu, menek tangga saka tebu, lan dilebokake ing kurungan ayam kang isi dhuwit, buku, lan alat tulis. Barang kang dijupuk dadi gegambaran pagawéyan nalika gedhe. Pungkasane wong tuwa nyebar udhik-udhik, yaiku beras kuning kang dicampur dhuwit recehan. Upacara iki ditindakake supaya bayi tuwuh dadi bocah mandhiri, pinter, lan sehat.'],
+lm:['Lomban','Lomban yaiku tradhisi nelayan ing Jepara. Pesta Lomban dianakake seminggu sawisé Riyaya Idul Fitri, yaiku tanggal 8 Syawal. Ing acara iki para nelayan nglarung sirah kebo menyang tengah segara minangka tandha syukur marang Gusti Allah. Prau-prau didhandani lan lelayaran bebarengan. Ing pinggir pantai ana pasar rakyat.'],
+dg:['Dhugdheran','Dhugdheran yaiku tradhisi saka kutha Semarang, ditindakake sadurunge wulan Pasa kanggo menehi kabar yen sesuk wiwit pasa. Jenengé asale saka swara bedhug (dhug) lan swara mercon utawa meriam (dher). Ing acara iki ana pasar malam lan arak-arakan Warak Ngendog, kewan rekaan lambang Semarang.']};
+const BK=['cakra lan taling','Adhik mangan sega.','tandha syukur marang Gusti Allah','«s24»','ditulis'];
+const Q=[
+{n:1,j:'pg',t:'ts',q:'Tedhak Siten ditindakake nalika bayi umur ....',o:['pitung dina','pitung sasi','pitung lapan','pitung taun'],k:2,p:'Teks: umure pitung lapan (± wolung sasi).'},
+{n:2,j:'pg',t:'ts',q:'Pangarep-arepé wong tuwa nalika nganakake Tedhak Siten yaiku ....',o:['bayi tuwuh dadi bocah mandhiri, pinter, lan sehat','bayi enggal bisa ngomong','bayi entuk dolanan kang akèh','bayi bisa lunga adoh dhéwé'],k:0,p:'Paragraf pungkasan teks.'},
+{n:3,j:'pg',q:'Tembung andhahan dipangan yen dipenggal miturut suku kata yaiku ....',o:['dip-a-ngan','di-pang-an','dipa-ngan','di-pa-ngan'],k:3,p:'ng = siji aksara; di- dadi suku kata dhewe.'},
+{n:4,j:'pg',q:'Tembung «pitu» nganggo sandhangan swara ....',o:['taling lan suku','wulu lan suku','wulu lan pepet','pepet lan taling'],k:1,p:'pi = wulu, tu = suku.'},
+{n:5,j:'pg',q:'Ukara «s5» dibaca ....',o:['Bu Sri tuku woh pelem.','Pak Tri tuku woh pelem.','Bu Sri mundhut woh pelem.','Bu Sri tuku woh kelapa.'],k:0,p:'Sri = cakra + wulu; woh = taling tarung + wignyan.'},
+{n:6,j:'pgk',t:'lm',q:'Miturut teks Lomban, pernyataan kang bener yaiku ....',o:['Lomban dianakake ing sasi Sura.','Lomban ditindakake déning masarakat nelayan ing Jepara.','Lomban dianakake ing kutha Semarang.','Lomban dianakake seminggu sawisé Riyaya Idul Fitri.'],k:[1,3],p:'Nelayan Jepara; 8 Syawal.'},
+{n:7,j:'pgk',t:'lm',q:'Kegiyatan ing acara Lomban yaiku ....',o:['nglarung sirah kebo menyang tengah segara','nuntun bayi ngambah jadah warna pitu','prau-prau didhandani lan lelayaran bebarengan','nabuh bedhug ing alun-alun'],k:[0,2],p:'Jadah = Tedhak Siten; bedhug = Dhugdheran.'},
+{n:8,j:'pgk',q:'Tembung kang kalebu tembung andhahan yaiku ....',o:['sapu','buku','nyapu','diwaca'],k:[2,3],p:'nyapu (N-) lan diwaca (di-) wis owah.'},
+{n:9,j:'pgk',q:'Upacara tradhisi Jawa yaiku ....',o:['Mitoni','upacara bendhera','rapat wali murid','Sekaten'],k:[0,3],p:'Mitoni lan Sekaten wis turun-tumurun.'},
+{n:10,j:'pgk',q:'Ukara kang ngemu tembung andhahan yaiku ....',o:['Adhi lagi lungguh ing kursi.','Simbah nyapu latar.','Buku iku diwaca Siti.','Kucing turu ing kursi.'],k:[1,2],p:'nyapu lan diwaca.'},
+{n:11,j:'pgk',q:'Sing kalebu sandhangan wyanjana yaiku ....',o:['cakra','pengkal','wulu','pepet'],k:[0,1],p:'Wyanjana: cakra, keret, pengkal.'},
+{n:12,j:'pgk',q:'Ukara beraksara Jawa lan wacane kang bener yaiku ....',o:['«s12A» → Ibu tuku sepi.','«s12B» → Adhi nulis surat.','«s12C» → Simbah nyapu lemah.','«s12D» → Pak Guru maca buku.'],k:[1,3],p:'A = tuku sapu; C = nyapu latar.'},
+{n:13,j:'pgk',q:'Tembung beraksara Jawa lan wacane kang bener yaiku ....',o:['«s13A» → kupi','«s13B» → sapi','«s13C» → buku','«s13D» → kibo'],k:[1,2],p:'A = kopi; D = kebo.'},
+{n:14,j:'pgk',q:'Aturan panulisan pasangan kang bener yaiku ....',o:['Pasangan ditulis ing sangisore aksara kang disigegake.','Pasangan ditulis ing sandhuwuré aksara kang disigegake.','Pasangan dienggo nyambung aksara sigeg karo aksara sabanjure.','Pasangan mung dienggo ing pungkasaning ukara.'],k:[0,2],p:'Pasangan = ngisor + nyambung.'},
+{n:15,j:'pgk',q:'Ing ukara «s15» ana sandhangan ....',o:['taling tarung','pengkal','cakra','suku'],k:[2,3],p:'Pri = cakra; tuku = suku.'},
+{n:16,j:'bs',t:'lm',q:'Ing acara Lomban, para nelayan nglarung sirah kebo menyang tengah alas.',k:0,p:'Sing bener: tengah segara.'},
+{n:17,j:'bs',t:'ts',q:'Tedhak siten tegese bayi kang kapisan numapak ing lemah.',k:1,p:'siten = siti = lemah.'},
+{n:18,j:'bs',q:'Tembung lingga wulang ditambahi ater-ater di- lan panambang -i dadi diwulangi.',k:1,p:'di + wulang + i.'},
+{n:19,j:'bs',q:'«s19» dibaca: Simbah mundhut gedhong.',k:0,p:'Dibaca gedhang (pepet), dudu gedhong.'},
+{n:20,j:'bs',q:'«s20» Sing lunga menyang pasar yaiku Sri.',k:1,p:'Sri lunga menyang pasar.'},
+{n:21,j:'jd',t:'lm',q:'Nelayan nglarung sirah kebo ing Lomban minangka ....',k:2},
+{n:22,j:'jd',q:'Tembung lingga tulis yen entuk ater-ater di- dadi ....',k:4},
+{n:23,j:'jd',q:'Tembung kréta nganggo sandhangan ....',k:0},
+{n:24,j:'jd',q:'Ukara Bapak tuku sapu. yen ditulis aksara Jawa dadi ....',k:3},
+{n:25,j:'jd',q:'«s25» dibaca ....',k:1},
+{n:26,j:'is',t:'ts',q:'Jadah kang dingambah bayi nalika Tedhak Siten ana warna pira?',f:[['Wangsulan',['pitu','7']]],p:'Warna pitu.'},
+{n:27,j:'is',q:'Tembung diwulangi nduweni ater-ater lan panambang ....',f:[['Ater-ater',['di']],['Panambang',['i']]],p:'di- + wulang + -i'},
+{n:28,j:'is',q:'Aksara «pa» (pa) yen diwenehi taling tarung, swarane owah dadi ....',f:[['Wangsulan',['po']]],p:'pa + taling tarung = po.'},
+{n:29,j:'is',q:'Tembung «s29» nganggo sandhangan wyanjana ....',f:[['Wangsulan',['cakra']]],p:'tra = cakra.'},
+{n:30,j:'is',q:'Tulisen nganggo aksara Jawa (nganggo keypad): krupuk',key:'s30',p:'kru = ka + cakra + suku; pu; k + pangkon.'},
+{n:31,j:'ur',t:'dg',q:'Tradhisi Dhugdheran ditindakake ing kutha apa lan kapan? Sebutna miturut teks!',kw:[['semarang'],['pasa','puasa','ramadan']],kc:'Semarang; sadurunge wulan Pasa (Ramadan).'},
+{n:32,j:'ur',t:'dg',q:'Jelasna kenapa tradhisi kuwi diarani Dhugdheran!',kw:[['bedhug','bedug','dhug'],['meriam','mercon','dher']],kc:'Asale saka swara bedhug (dhug) lan swara meriam/mercon (dher).'},
+{n:33,j:'ur',q:'Gawea ukara nganggo tembung andhahan: nyapu, diwaca, tulisane!',kw:[['nyapu'],['diwaca'],['tulisane']],kc:'Tiga ukara, saben ukara nganggo salah siji tembung kanthi trep.'},
+{n:34,j:'ur',q:'Waca ukara «s34» banjur tulisen nganggo aksara Latin!',kw:[['pak'],['tri'],['nyiram'],['kembang']],kc:'Pak Tri nyiram kembang.'},
+{n:35,j:'ur',q:'Tulisen nganggo aksara Jawa (keypad): Dyah numpak sepur.',key:'s35',kw:[['d1'],['d2'],['d3']],kc:'Dyah numpak sepur → «s35»'}];
+const KEYS='ꦲꦤꦕꦫꦏꦢꦠꦱꦮꦭꦥꦝꦗꦪꦚꦩꦒꦧꦛꦔꦄꦆꦈꦌꦎ'.split('').concat('ꦶ ꦼ ꦸ ꦺ ꦴ ꦿ ꦽ ꦾ ꦁ ꦂ ꦃ ꧀ ꧉'.split(' '));
+const PAS=[['ꦲ','ha'],['ꦤ','na'],['ꦕ','ca'],['ꦫ','ra'],['ꦏ','ka'],['ꦢ','da'],['ꦠ','ta'],['ꦱ','sa'],['ꦮ','wa'],['ꦭ','la'],['ꦥ','pa'],['ꦝ','dha'],['ꦗ','ja'],['ꦪ','ya'],['ꦚ','nya'],['ꦩ','ma'],['ꦒ','ga'],['ꦧ','ba'],['ꦛ','tha'],['ꦔ','nga']];
+const RANK=[[0,'Kancil Anyar'],[30,'Kancil Sinau'],[60,'Kancil Pinter'],[85,'Kancil Kinasih']];
+let me={},R={},db=null,teacher=false,cur=null,uid=null;
+try{const sv=JSON.parse(localStorage.getItem('bj4')||'null');if(sv){me=sv.me||{};R=sv.R||{}}}catch(e){}
+const persist=()=>{try{localStorage.setItem('bj4',JSON.stringify({me,R}))}catch(e){}};
+const app=$('#app');
+const tot=()=>Object.values(R).reduce((a,r)=>a+(r.s||0),0);
+const doneN=j=>Q.filter(q=>q.j==j&&R[q.n]).length,allN=j=>Q.filter(q=>q.j==j).length;
+function home(){
+ G.on=false;persist();
+ const rk=RANK.filter(r=>tot()>=r[0]).pop()[1];
+ let h='<h1>🦌 Petualangan Basa Jawa</h1><p class="sub">Bantu Kancil Cerdik nglumpukake bintang! Pilih levele dhewe.</p>';
+ if(!me.nama){h+='<div class="card"><label for="nm"><b>Jenengmu</b></label><input type="text" id="nm" autocomplete="off" maxlength="40"><label for="kl"><b>Kelas / absen</b></label><input type="text" id="kl" value="IV" maxlength="20"><button class="btn" id="go">Mulai Petualangan ▶</button></div>'+(teacher?'<p><button class="btn g" id="dash">📊 Dashboard Guru</button></p>':'');
+ }else{
+  h+='<div class="card bar"><span>👤 '+esc(me.nama)+'</span><span>⭐ '+tot()+' / 100</span><span>🏅 '+rk+'</span></div><div class="grid">';
+  for(const j in TY){const t=TY[j],d=doneN(j),a=allN(j);h+='<button class="tile" style="--c:'+t[2]+'" data-j="'+j+'"><span class="e">'+t[1]+'</span><b>'+t[0]+'</b><br>'+d+'/'+a+' soal '+(d==a?'✅':'')+'</button>'}
+  h+='</div>'+(db?'':'<p class="warn">Hasil durung kasambung menyang guru. Tuduhna skormu marang guru.</p>');
+  h+='<p><button class="btn g" id="nl">📬 Nilai saka guru</button> <button class="btn g" id="sw">🔄 Ganti murid</button></p><div id="gr"></div>';
+  if(teacher)h+='<p><button class="btn g" id="dash">📊 Dashboard Guru</button></p>';
+ }
+ app.innerHTML=h;{const _d=$('#dash');if(_d)_d.onclick=()=>dash('rk')}
+ if(!me.nama)$('#go').onclick=()=>{const n=$('#nm').value.trim();if(!n){$('#nm').focus();return}me={nama:n,kelas:$('#kl').value.trim(),sid:Date.now().toString(36)+Math.random().toString(36).slice(2,6)};home()};
+ else{document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>start(b.dataset.j));$('#nl').onclick=nilaiku;$('#sw').onclick=()=>{me={};R={};home()}}
+}
+function start(j){cur={j,i:0,L:Q.filter(q=>q.j==j)};cur.j=='jd'?jodoh():show()}
+function head(){const t=TY[cur.j];return '<div class="bar"><button class="btn g" id="bk">← Menu</button><span>'+t[1]+' '+t[0]+'</span></div><div class="pg" role="progressbar" aria-valuenow="'+cur.i+'" aria-valuemax="'+cur.L.length+'"><i style="width:'+(cur.i/cur.L.length*100)+'%"></i></div>'}
+function pass(q){if(!q.t)return'';const p=PS[q.t];return '<details class="card"><summary><b>📖 Waca teks: '+p[0]+'</b></summary><p>'+esc(p[1])+'</p></details>'}
+function show(){
+ persist();const q=cur.L[cur.i];if(!q)return fin();
+ let h=head()+'<div class="card"><b>Soal '+q.n+'</b>'+pass(q)+'<p>'+F(q.q)+'</p><div id="ans"></div><div id="fb"></div><button class="btn" id="ck">Cek wangsulan</button></div>';
+ app.innerHTML=h;$('#bk').onclick=home;const A=$('#ans');let sel=[];
+ if(q.j=='pg'||q.j=='pgk'){const m=q.j=='pgk';if(m)A.innerHTML='<p class="warn">Pilih 2 wangsulan kang bener.</p>';
+  q.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<b>'+'ABCD'[i]+'.</b> '+F(o);b.onclick=()=>{if(m){sel.includes(i)?sel=sel.filter(x=>x!=i):sel.push(i)}else sel=[i];A.querySelectorAll('.opt').forEach((x,k)=>x.classList.toggle('on',sel.includes(k)))};A.append(b)})}
+ else if(q.j=='bs'){['Salah','Bener'].forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=(i?'✔ ':'✘ ')+o;b.onclick=()=>{sel=[i];A.querySelectorAll('.opt').forEach((x,k)=>x.classList.toggle('on',k==i))};A.append(b)})}
+ else if(q.f){A.innerHTML=q.f.map((f,i)=>'<label>'+f[0]+'</label><input type="text" class="in" autocomplete="off">').join('')}
+ else{A.innerHTML=(q.key?'<textarea class="in jv" rows="2" aria-label="Wangsulan aksara"></textarea><div class="kp" id="kp"></div><p class="kl"><b>Pasangan</b> — ketik aksara sigeg dhisik, banjur pilih pasangan kang dikarepake.</p><div class="kp ps" id="kp2"></div><p class="warn">Ketik nganggo keypad: aksara, sandhangan, lan pasangan. Taling tarung (o) = ꦺ + ꦴ. Pasangan ditulis ing sangisore aksara sigeg.</p>':'<textarea class="in" rows="4" aria-label="Wangsulan"></textarea>');
+  if(q.key){const ta=A.querySelector('.in');KEYS.forEach(c=>{const b=document.createElement('button');b.innerHTML='<span class="jv">'+(c.charCodeAt(0)>0xA9B0&&c!='꧉'&&c!='꧀'||c=='ꦁ'?'ꦏ':'')+c+'</span>';b.setAttribute('aria-label','aksara');b.onclick=()=>ta.value+=c;$('#kp').append(b)});const d=document.createElement('button');d.textContent='⌫';d.onclick=()=>ta.value=ta.value.slice(0,-1);$('#kp').append(d);
+  PAS.forEach(x=>{const b=document.createElement('button');b.innerHTML='<span class="jv">ꦏ꧀'+x[0]+'</span><small>'+x[1]+'</small>';b.setAttribute('aria-label','pasangan '+x[1]);b.onclick=()=>ta.value+='꧀'+x[0];$('#kp2').append(b)})}}
+ $('#ck').onclick=()=>{
+  let s=0,a='',ok=false,fb='';
+  if(q.j=='pg'||q.j=='pgk'||q.j=='bs'){if(!sel.length)return;const K=[].concat(q.k);a=sel.map(i=>'ABCD'[i]).join(',');
+   if(q.j=='pgk'){const hit=sel.filter(i=>K.includes(i)).length,bad=sel.length-hit;s=hit==2&&!bad?3:(hit==1&&!bad?1:0);ok=s==3}else{ok=sel[0]==K[0];s=ok?TY[q.j][3]:0;if(q.j=='bs')a=['S','B'][sel[0]]}
+   A.querySelectorAll('.opt').forEach((x,i)=>{if(K.includes(i))x.classList.add('ok');else if(sel.includes(i))x.classList.add('no')});
+   fb=(q.j=='bs'?'Wangsulan bener: '+(q.k?'BENER':'SALAH')+'. ':'Kunci: '+K.map(i=>'ABCD'[i]).join(' + ')+'. ')+(q.p||'')}
+  else{const ins=[...A.querySelectorAll('.in')];a=ins.map(x=>x.value.trim()).join(' | ');if(!ins[0].value.trim())return;
+   if(q.j=='is'){if(q.key)s=ins[0].value.replace(/\s/g,'')==AK[q.key]?3:0;else s=q.f.filter((f,i)=>f[1].some(x=>nz(ins[i].value)==nz(x))).length/q.f.length*3;ok=s==3;fb=(ok?'':'Kunci: '+(q.key?'«'+q.key+'»':q.f.map(f=>f[1][0]).join(' / '))+'. ')+(q.p||'')}
+   else{s=null;ok=true;fb='Wangsulanmu wis dikirim. Guru sing bakal menehi nilai. Kunci: '+q.kc}}
+  R[q.n]={a,s,u:s===null};$('#ck').remove();A.querySelectorAll('button,input,textarea').forEach(x=>x.disabled=true);
+  $('#fb').innerHTML='<div class="fb '+(s===null?'ok':ok?'ok':'no')+'"><b>'+(s===null?'📨 Terkirim!':ok?'🎉 Bener! +'+s:(s>0?'👍 Meh bener +'+s:'💪 Durung pas'))+'</b><br>'+F(fb)+'</div><button class="btn" id="nx">Lanjut ▶</button>';
+  $('#nx').onclick=()=>{cur.i++;show()}}
+}
+function jodoh(){
+ const L=cur.L;let h=head()+'<div class="card"><p class="warn">Jodhokna saben pernyataan karo siji wangsulan (A–E). Saben wangsulan mung sepisan.</p><ol>'+BK.map((b,i)=>'<li><b>'+'ABCDE'[i]+'.</b> '+F(b)+'</li>').join('')+'</ol>';
+ L.forEach(q=>{h+='<p><b>'+q.n+'.</b> '+F(q.q)+(q.t?' <small>(teks Lomban)</small>':'')+'</p><select aria-label="Wangsulan '+q.n+'" data-n="'+q.n+'"><option value="">— pilih —</option>'+BK.map((b,i)=>'<option value="'+i+'">'+'ABCDE'[i]+'</option>').join('')+'</select>'});
+ h+='<div id="fb"></div><button class="btn" id="ck">Cek kabeh</button></div>';app.innerHTML=h;$('#bk').onclick=home;
+ $('#ck').onclick=()=>{const S=[...document.querySelectorAll('select')];if(S.some(s=>s.value==''))return;let ok=0,m='';
+  S.forEach((s,i)=>{const q=L[i],g=+s.value==q.k;if(g)ok++;R[q.n]={a:'ABCDE'[s.value],s:g?2:0};m+='<br>'+q.n+'. '+(g?'✅':'❌ kunci '+'ABCDE'[q.k])});
+  S.forEach(s=>s.disabled=true);$('#ck').remove();$('#fb').innerHTML='<div class="fb ok"><b>'+ok+'/5 bener</b>'+m+'</div><button class="btn" id="nx">Rampung ▶</button>';$('#nx').onclick=()=>{cur.i=5;fin()}}
+}
+async function fin(){
+ persist();
+ const j=cur.j,t=TY[j],sc=cur.L.reduce((a,q)=>a+(R[q.n]?R[q.n].s||0:0),0),mx=cur.L.length*t[3]-(j=='pgk'?0:0);
+ const st=j=='ur'?'⏳':sc/mx>=.8?'⭐⭐⭐':sc/mx>=.5?'⭐⭐':'⭐';
+ app.innerHTML='<div class="card" style="text-align:center"><div style="font-size:3rem">'+(j=='ur'?'📨':'🏆')+'</div><h2>Level rampung!</h2><p>'+t[1]+' '+t[0]+'</p><p style="font-size:1.6rem">'+st+'</p>'+(j=='ur'?'<p>Wangsulanmu dinilai guru.</p>':'<p><b>Skor: '+sc+' / '+mx+'</b></p>')+'<p id="sv" class="warn">Nyimpen hasil…</p><button class="btn" id="hm">Bali menyang menu</button></div>';
+ $('#hm').onclick=home;
+ try{if(!db||!uid)throw 0;const ref=db.doc('hasil/'+uid),s0=await ref.get(),v={nama:me.nama,kelas:me.kelas,ts:Date.now(),R};s0.exists?await ref.update({murid:{[me.sid]:v}}):await ref.set({murid:{[me.sid]:v}});$('#sv').textContent='✅ Hasil wis kekirim menyang guru.'}catch(e){$('#sv').textContent='Hasil durung kekirim. Tuduhna skormu marang guru.'}
+}
+// ===== Guru =====
+const TP={'Pamahaman teks & tradhisi':[1,2,6,7,9,16,17,21,26,31,32],'Tembung andhahan':[3,8,10,18,22,27,33],'Aksara Jawa':[4,5,11,12,13,14,15,19,20,23,24,25,28,29,30,34,35]};
+const TQ={};for(const k in TP)TP[k].forEach(n=>TQ[n]=k);
+let G={rows:[],nl:{},kkm:70,tab:'rk',on:false,loaded:false,sel:null};
+const num=v=>Math.round(v*10)/10,qmax=q=>TY[q.j][3];
+const gu=(r,n)=>((G.nl[r.id]||{}).u||{})[n];
+const sc=(r,q)=>q.j=='ur'?(gu(r,q.n)??0):((r.R||{})[q.n]||{}).s||0;
+const sumJ=(r,j)=>Q.filter(q=>q.j==j).reduce((a,q)=>a+sc(r,q),0);
+const total=r=>Q.reduce((a,q)=>a+sc(r,q),0);
+const dn=r=>Object.keys(r.R||{}).length;
+const pend=r=>Q.filter(q=>q.j=='ur'&&(r.R||{})[q.n]&&gu(r,q.n)===undefined).length;
+const fin2=r=>dn(r)==Q.length&&!pend(r);
+const stat=r=>dn(r)<Q.length?'⏳ Belum selesai ('+dn(r)+'/'+Q.length+')':pend(r)?'⏳ '+pend(r)+' uraian belum dinilai':total(r)>=G.kkm?'✅ Tuntas':'🔁 Remedial';
+const sug=(q,a)=>{const t=q.key?a.replace(/\s/g,''):nz(a),hit=q.kw.filter(g=>g.some(w=>q.key?t.includes(AK[w]):t.includes(nz(w)))).length;return{hit,s:Math.round(5*hit/q.kw.length*2)/2}};
+function topik(rs){const o={};for(const t in TP){let g=0,m=0;TP[t].forEach(n=>{const q=Q[n-1];rs.forEach(r=>{if(!(r.R||{})[n]||(q.j=='ur'&&gu(r,n)===undefined))return;g+=sc(r,q);m+=qmax(q)})});o[t]=m?Math.round(g/m*100):null}return o}
+const bars=tp=>Object.keys(tp).map(k=>'<p>'+k+': <b>'+(tp[k]==null?'belum ada data':tp[k]+'%')+'</b>'+(tp[k]!=null&&tp[k]<G.kkm?' ⚠️':'')+'<span class="pg" style="display:block"><i style="width:'+(tp[k]||0)+'%"></i></span></p>').join('');
+function qstat(q){let s=0,c=0;G.rows.forEach(r=>{if(!(r.R||{})[q.n]||(q.j=='ur'&&gu(r,q.n)===undefined))return;s+=sc(r,q)/qmax(q);c++});return{p:c?Math.round(s/c*100):null,c}}
+async function loadG(){
+ const rows=[];(await db.collection('hasil').get()).docs.forEach(d=>{const m=(d.data()||{}).murid||{};for(const sid in m)rows.push({id:sid,...m[sid]})});
+ rows.sort((x,y)=>String(x.nama).localeCompare(String(y.nama)));
+ const nl={};(await db.collection('nilai').get()).docs.forEach(d=>nl[d.id]=d.data());
+ let kkm=70;const c=await db.doc('config/kkm').get();if(c.exists)kkm=+c.data().v||70;
+ Object.assign(G,{rows,nl,kkm,loaded:true})}
+async function saveNil(id,p){const cur=G.nl[id]||{},nx={...cur,...p,u:{...(cur.u||{}),...(p.u||{})},ts:Date.now()};await db.doc('nilai/'+id).set(nx);G.nl[id]=nx}
+async function csv(){const d=await claude.use('downloads');if(!d)return;const c=s=>{s=String(s);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ let o='\ufeffNama,Kelas,Dikerjakan,'+Object.keys(TY).map(j=>TY[j][0]).join(',')+',Total,Status,Catatan guru,'+Q.map(q=>'S'+q.n).join(',')+'\n';
+ G.rows.forEach(r=>{o+=[c(r.nama),c(r.kelas||''),dn(r),...Object.keys(TY).map(j=>sumJ(r,j)),total(r),c(stat(r)),c((G.nl[r.id]||{}).c||''),...Q.map(q=>{const a=(r.R||{})[q.n];return a?(q.j=='ur'&&gu(r,q.n)===undefined?'':sc(r,q)):''})].join(',')+'\n'});
+ await d.save({filename:'rekap-basa-jawa-kelas4.csv',data:o})}
+function vRk(){
+ const fr=G.rows.filter(fin2),T=fr.map(total),n=fr.length;
+ let h='<div class="stat"><div><b>'+G.rows.length+'</b>murid masuk</div><div><b>'+n+'</b>selesai & dinilai</div><div><b>'+(n?num(T.reduce((a,b)=>a+b,0)/n):'-')+'</b>rata-rata</div><div><b>'+(n?Math.max(...T):'-')+'</b>tertinggi</div><div><b>'+(n?Math.min(...T):'-')+'</b>terendah</div><div><b>'+(n?Math.round(T.filter(t=>t>=G.kkm).length/n*100)+'%':'-')+'</b>tuntas</div></div>';
+ h+='<p>KKM <input type="number" id="kkm" min="0" max="100" value="'+G.kkm+'" style="width:80px"> <button class="btn g" data-a="kkm">Simpan KKM</button> <button class="btn" data-a="csv">⬇ Unduh CSV</button></p><p><small>Klik nama murid untuk melihat jawaban, penguasaan materi, dan memberi catatan.</small></p>';
+ h+='<div class="tw"><table><tr><th>#</th><th>Nama</th>'+Object.keys(TY).map(j=>'<th>'+TY[j][0].split(' ')[0]+'</th>').join('')+'<th>Total</th><th>Status</th></tr>'+G.rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td><button class="lnk" data-a="md" data-id="'+esc(r.id)+'">'+esc(r.nama)+'</button> <small>'+esc(r.kelas||'')+'</small></td>'+Object.keys(TY).map(j=>'<td>'+num(sumJ(r,j))+'</td>').join('')+'<td><b>'+num(total(r))+'</b></td><td>'+stat(r)+'</td></tr>').join('')+'</table></div>';
+ return G.rows.length?h:h+'<p class="warn">Belum ada hasil murid yang masuk.</p>'}
+function vUn(){
+ let h='<p class="warn">Skor 0–5 per soal. Saran otomatis memakai kata kunci; nilai akhir tetap keputusan guru.</p><p><button class="btn g" data-a="allsug">✔ Terima semua saran untuk yang belum dinilai</button></p>';
+ Q.filter(q=>q.j=='ur').forEach(q=>{const L=G.rows.filter(r=>(r.R||{})[q.n]);
+  h+='<div class="card"><b>Soal '+q.n+'</b> · '+L.filter(r=>gu(r,q.n)!==undefined).length+'/'+L.length+' dinilai<p>'+F(q.q)+'</p><div class="pas">Kunci: '+F(q.kc)+'</div>';
+  L.forEach(r=>{const a=r.R[q.n].a,s=sug(q,a),g=gu(r,q.n);
+   h+='<div class="sx"><b>'+esc(r.nama)+'</b> '+(g!==undefined?'✅':'⏳')+'<p>'+(q.key?'<span class="jv">'+esc(a)+'</span>':esc(a))+'</p><small>Saran: '+s.s+' ('+s.hit+'/'+q.kw.length+' kata kunci)</small><br><input type="number" min="0" max="5" step="0.5" value="'+(g??s.s)+'" data-id="'+esc(r.id)+'" data-n="'+q.n+'" style="width:80px"> <button class="btn g" data-a="sv">Simpan</button></div>'});
+  h+=(L.length?'':'<p><i>Belum ada jawaban.</i></p>')+'</div>'});
+ return h}
+function vAn(){
+ const tp=topik(G.rows),low=Object.keys(tp).filter(k=>tp[k]!=null&&tp[k]<G.kkm),rem=G.rows.filter(r=>fin2(r)&&total(r)<G.kkm);
+ let h='<h4>Penguasaan kelas per materi</h4>'+bars(tp)+(low.length?'<p class="warn">⚠️ Perlu diulang di kelas: <b>'+low.join(', ')+'</b></p>':'<p class="warn">✅ Semua materi sudah di atas KKM.</p>');
+ h+='<h4>Murid perlu remedial ('+rem.length+')</h4>'+(rem.length?'<ul>'+rem.map(r=>{const t=topik([r]),w=Object.keys(t).filter(k=>t[k]!=null&&t[k]<G.kkm);return '<li><b>'+esc(r.nama)+'</b> ('+num(total(r))+')'+(w.length?' — lemah: '+w.join(', '):'')+'</li>'}).join('')+'</ul>':'<p>Belum ada.</p>');
+ return h+'<h4>Analisis butir soal</h4><div class="tw"><table><tr><th>No</th><th>Jenis</th><th>Materi</th><th>Capaian</th><th>Tingkat</th></tr>'+Q.map(q=>{const s=qstat(q);return '<tr><td>'+q.n+'</td><td>'+TY[q.j][0]+'</td><td>'+TQ[q.n]+'</td><td>'+(s.p==null?'-':s.p+'% ('+s.c+')')+'</td><td>'+(s.p==null?'-':s.p>=80?'🟢 Mudah':s.p>=50?'🟡 Sedang':'🔴 Sukar')+'</td></tr>'}).join('')+'</table></div>'}
+function vMd(){
+ const r=G.rows.find(x=>x.id==G.sel);if(!r)return'<p>Murid tidak ditemukan.</p>';
+ const t=total(r);
+ return '<button class="btn g" data-a="rk">← Rekap</button><h3>'+esc(r.nama)+' <small>('+esc(r.kelas||'')+')</small></h3><p><b>Nilai '+num(t)+'</b> · '+stat(r)+'</p><h4>Penguasaan per materi</h4>'+bars(topik([r]))
+ +'<h4>Jawaban murid</h4><div class="tw"><table><tr><th>No</th><th>Jawaban</th><th>Skor</th></tr>'+Q.map(q=>{const a=(r.R||{})[q.n];return '<tr><td>'+q.n+'</td><td>'+(a?(q.key?'<span class="jv" style="font-size:1.2em">'+esc(a.a)+'</span>':esc(a.a)):'<i>belum dikerjakan</i>')+'</td><td>'+(a?(q.j=='ur'?(gu(r,q.n)??'⏳'):a.s):'-')+'/'+qmax(q)+'</td></tr>'}).join('')+'</table></div>'
+ +'<h4>Catatan guru (terlihat oleh murid)</h4><textarea id="cat" rows="3" maxlength="500">'+esc((G.nl[r.id]||{}).c||'')+'</textarea><button class="btn" data-a="cat">Simpan catatan</button>'}
+async function dash(tab){
+ if(tab)G.tab=tab;G.on=true;
+ if(!G.loaded){app.innerHTML='<p>Memuat data…</p>';try{await loadG()}catch(e){app.innerHTML='<div class="card"><p>Data tidak dapat dimuat. Buka halaman ini sebagai pemilik/editor.</p><button class="btn" id="bk">← Kembali</button></div>';$('#bk').onclick=home;return}}
+ const T=[['rk','📋 Rekap'],['un','📝 Nilai Uraian'],['an','📈 Evaluasi']];
+ app.innerHTML='<div class="bar"><button class="btn g" data-a="bk">← Menu</button><button class="btn g" data-a="rf">🔄 Muat ulang</button></div><h2>📊 Dashboard Guru</h2><div class="tabs">'+T.map(x=>'<button class="tab'+(G.tab==x[0]||(G.tab=='md'&&x[0]=='rk')?' on':'')+'" data-a="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'+({rk:vRk,un:vUn,an:vAn,md:vMd})[G.tab]();
+ app.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b||!G.on)return;const a=b.dataset.a;
+  try{
+   if(a=='bk')return home();
+   if(a=='rf'){G.loaded=false;return dash()}
+   if(a=='rk'||a=='un'||a=='an')return dash(a);
+   if(a=='md'){G.sel=b.dataset.id;return dash('md')}
+   b.disabled=true;
+   if(a=='kkm'){const v=Math.max(0,Math.min(100,+$('#kkm').value||70));await db.doc('config/kkm').set({v});G.kkm=v;return dash()}
+   if(a=='csv'){await csv();b.textContent='✅ Selesai'}
+   if(a=='sv'){const i=b.previousElementSibling;await saveNil(i.dataset.id,{u:{[i.dataset.n]:Math.max(0,Math.min(5,+i.value||0))}});b.textContent='✅ Tersimpan'}
+   if(a=='cat'){await saveNil(G.sel,{c:$('#cat').value.trim().slice(0,500)});b.textContent='✅ Tersimpan'}
+   if(a=='allsug'){for(const r of G.rows){const u={};Q.filter(q=>q.j=='ur'&&(r.R||{})[q.n]&&gu(r,q.n)===undefined).forEach(q=>u[q.n]=sug(q,r.R[q.n].a).s);if(Object.keys(u).length)await saveNil(r.id,{u})}return dash()}
+  }catch(err){b.textContent='Gagal, coba lagi'}finally{b.disabled=false}}}
+async function nilaiku(){const o=$('#gr');o.innerHTML='<p>Nyeluk data…</p>';
+ try{if(!db)throw 0;const d=await db.doc('nilai/'+me.sid).get();if(!d.exists){o.innerHTML='<p class="warn">Guru durung menehi nilai.</p>';return}
+  const v=d.data(),u=v.u||{};o.innerHTML='<div class="card"><b>📬 Saka Bapak/Ibu Guru</b>'+(Object.keys(u).length?'<p>'+Object.keys(u).map(n=>'Soal '+esc(n)+': <b>'+esc(u[n])+'</b> / 5').join('<br>')+'</p>':'')+(v.c?'<div class="pas">'+esc(v.c)+'</div>':'')+'</div>'}
+ catch(e){o.innerHTML='<p class="warn">Durung bisa nyeluk nilai. Takona guru.</p>'}}
+home();
+(async()=>{try{if(typeof claude=='undefined')return;db=await claude.use('db');const u=await claude.use('user');uid=u?await u.id():null;teacher=!!(u&&await u.canEdit());if(!document.activeElement||document.activeElement.id!='nm')home()}catch(e){}})();
+</script></body></html>
