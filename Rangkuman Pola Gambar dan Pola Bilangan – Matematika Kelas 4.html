@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rangkuman Pola Gambar dan Pola Bilangan – Matematika Kelas 4</title>
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--ink:#1d2433;--mut:#566074;--line:#dfe5f0;--b:#1f5fa8;--bl:#e6effa;--g:#2e7d4f;--gl:#e4f3ea;--o:#c46a12;--ol:#fcefdd;--p:#7b3fa0;--pl:#efe5f5;--r:#c0392b;--rl:#fbe5e2;--svg:#fff;--stroke:#555;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151f;--card:#1a2130;--ink:#e8edf6;--mut:#a3adc0;--line:#2c3649;--b:#7db4f2;--bl:#1b2b44;--g:#6fd09a;--gl:#17301f;--o:#f0a45a;--ol:#3a2a14;--p:#c79be6;--pl:#2c2038;--r:#f1948a;--rl:#3b1f1c;--svg:#232c3f;--stroke:#9aa5ba}}
+:root[data-theme="dark"]{--bg:#10151f;--card:#1a2130;--ink:#e8edf6;--mut:#a3adc0;--line:#2c3649;--b:#7db4f2;--bl:#1b2b44;--g:#6fd09a;--gl:#17301f;--o:#f0a45a;--ol:#3a2a14;--p:#c79be6;--pl:#2c2038;--r:#f1948a;--rl:#3b1f1c;--svg:#232c3f;--stroke:#9aa5ba}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.hero{background:linear-gradient(135deg,#1f5fa8,#7b3fa0);color:#fff;border-radius:20px;padding:26px 20px;text-align:center}
+.hero h1{margin:6px 0;font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.2}
+.hero p{margin:4px 0;opacity:.92}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+nav a{background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:999px;font-size:.88rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+h2{margin:0 0 10px;font-size:1.3rem;line-height:1.3}
+h3{margin:16px 0 6px;font-size:1.05rem}
+.s1 h2{color:var(--b)}.s2 h2{color:var(--g)}.s3 h2{color:var(--o)}.s4 h2{color:var(--p)}.s5 h2{color:var(--r)}
+.box{border-radius:14px;padding:12px 14px;margin:12px 0}
+.ingat{background:var(--ol);border-left:6px solid var(--o)}
+.contoh{background:var(--bl);border-left:6px solid var(--b)}
+.trik{background:var(--pl);border-left:6px solid var(--p)}
+.salah{background:var(--rl);border-left:6px solid var(--r)}
+.box b.t{display:block;margin-bottom:4px}
+.fig{overflow-x:auto;text-align:center;margin:8px 0}
+.fig svg{max-width:100%;height:auto}
+.fig svg rect.bx{fill:var(--svg);stroke:var(--stroke)}
+.fig svg text{fill:var(--mut);font:12px system-ui,sans-serif}
+.num{font-size:1.35rem;font-weight:700;text-align:center;letter-spacing:.04em;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.num span{color:var(--o)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;margin:8px auto;min-width:280px}
+th,td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+th{background:var(--gl);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips div{background:var(--bl);border-radius:12px;padding:8px 12px;font-size:.92rem;flex:1 1 220px}
+ol,ul{padding-left:22px;margin:6px 0}
+details{background:var(--gl);border-radius:12px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:12px 0 24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div style="font-size:2rem">🔷🔶⭐</div>
+<h1>Pola Gambar dan Pola Bilangan</h1>
+<p>Rangkuman Matematika Kelas 4 · Kurikulum Merdeka</p>
+<p>Bilangan cacah sampai 100 · membesar dan mengecil</p>
+</header>
+<nav>
+<a href="#tujuan">Tujuan</a><a href="#gambar">Pola Gambar</a><a href="#bilangan">Pola Bilangan</a><a href="#tabel">Tabel dan Cerita</a><a href="#trik">Trik SAL</a><a href="#latihan">Latihan</a>
+</nav>
+
+<section class="s1" id="tujuan">
+<h2>🎯 Yang Akan Kamu Pelajari</h2>
+<div class="chips">
+<div><b>3.1</b> Mengidentifikasi pola gambar membesar dan mengecil</div>
+<div><b>3.2</b> Mengembangkan (melanjutkan) pola gambar</div>
+<div><b>3.3</b> Mengidentifikasi pola bilangan membesar dan mengecil</div>
+<div><b>3.4</b> Mengembangkan (melanjutkan) pola bilangan</div>
+</div>
+<div class="box ingat"><b class="t">💡 Ingat!</b>Pola adalah susunan yang berubah dengan <b>aturan yang sama</b> setiap kali. Aturan itu bisa <b>ditambah</b> (pola membesar) atau <b>dikurangi</b> (pola mengecil).</div>
+</section>
+
+<section class="s2" id="gambar">
+<h2>🖼️ Pola Gambar</h2>
+<h3>Pola membesar: setiap gambar bertambah</h3>
+<div class="fig" data-c="2,6,10" data-s="sq"></div>
+<p>Banyak kotak: 2, 6, 10. Setiap gambar <b>bertambah 4</b> kotak (+4). Gambar 4 = 10 + 4 = <b>14 kotak</b>.</p>
+<h3>Pola mengecil: setiap gambar berkurang</h3>
+<div class="fig" data-c="13,10,7" data-s="st"></div>
+<p>Banyak bintang: 13, 10, 7. Setiap gambar <b>berkurang 3</b> bintang (−3). Gambar 4 = 7 − 3 = <b>4 bintang</b>.</p>
+
+<div class="box trik"><b class="t">🪜 Langkah mengerjakan pola gambar</b>
+<ol><li><b>Hitung</b> banyak benda di setiap gambar.</li><li><b>Cari selisih</b>: Gambar 2 dikurangi Gambar 1, lalu Gambar 3 dikurangi Gambar 2.</li><li>Jika selisihnya sama, itulah <b>aturan pola</b>.</li><li><b>Lanjutkan</b> dari gambar terakhir yang ada.</li></ol></div>
+
+<div class="box contoh"><b class="t">✏️ Contoh Soal 1 (membesar)</b>
+<div class="fig" data-c="5,9,13" data-s="tr"></div>
+Berapa banyak segitiga pada Gambar 5?<br>
+<b>Pembahasan:</b> selisih 9 − 5 = 4 dan 13 − 9 = 4, jadi aturan +4. Gambar 4 = 17, Gambar 5 = 17 + 4 = <b>21 segitiga</b>.</div>
+
+<div class="box contoh"><b class="t">✏️ Contoh Soal 2 (mengecil)</b>
+<div class="fig" data-c="14,12,10" data-s="ci"></div>
+Berapa banyak lingkaran pada Gambar 4?<br>
+<b>Pembahasan:</b> 14 → 12 → 10, aturannya −2. Gambar 4 = 10 − 2 = <b>8 lingkaran</b>.</div>
+
+<div class="box contoh"><b class="t">✏️ Contoh Soal 3 (gambar yang kosong)</b>
+<div class="fig" data-c="3,6,0,12" data-s="tr" data-b="2"></div>
+Berapa segitiga pada Gambar 3?<br>
+<b>Pembahasan:</b> dari 3 ke 6 bertambah 3, jadi Gambar 3 = 6 + 3 = <b>9 segitiga</b>. Cek: 9 + 3 = 12 ✔️ (cocok dengan Gambar 4).</div>
+</section>
+
+<section class="s3" id="bilangan">
+<h2>🔢 Pola Bilangan</h2>
+<p>Pola bilangan adalah deretan bilangan yang bergerak dengan aturan tetap.</p>
+<h3>Pola mengecil (dikurangi)</h3>
+<div class="num">90 → 82 → 74 → 66 → …</div>
+<div class="num"><span>−8 &nbsp; −8 &nbsp; −8</span></div>
+<p>Aturannya <b>dikurangi 8</b>. Bilangan berikutnya: 66 − 8 = <b>58</b>.</p>
+<h3>Pola membesar (ditambah)</h3>
+<div class="num">9 → 14 → 19 → 24 → …</div>
+<div class="num"><span>+5 &nbsp; +5 &nbsp; +5</span></div>
+<p>Aturannya <b>ditambah 5</b>. Bilangan berikutnya: 24 + 5 = <b>29</b>.</p>
+
+<div class="box contoh"><b class="t">✏️ Contoh Soal 4 (menjumlahkan bilangan pola)</b>
+Pola: 9, 14, 19, 24, … Berapa hasil penjumlahan bilangan ke-5 dan ke-6?<br>
+<b>Pembahasan:</b> aturan +5. Bilangan ke-5 = 29, ke-6 = 34. Jumlah: 29 + 34 = <b>63</b>.</div>
+
+<div class="box contoh"><b class="t">✏️ Contoh Soal 5 (mengurangkan bilangan pola)</b>
+Pola: 97, 90, 83, 76, … Berapa hasil pengurangan bilangan pertama dengan bilangan ke-6?<br>
+<b>Pembahasan:</b> aturan −7. Deret: 97, 90, 83, 76, 69, 62. Bilangan ke-6 = 62. Hasil: 97 − 62 = <b>35</b>.</div>
+</section>
+
+<section class="s4" id="tabel">
+<h2>📋 Pola dalam Tabel dan Cerita</h2>
+<p>Pola sering muncul dalam tabel, misalnya penjualan atau tabungan. Cara mengerjakannya sama: cari selisihnya!</p>
+<div class="box contoh"><b class="t">✏️ Contoh Soal 6 (tabel penjualan beras)</b>
+<div class="tw"><table><tr><th>Hari</th><th>Senin</th><th>Selasa</th><th>Rabu</th><th>Kamis</th><th>Jumat</th></tr><tr><td>Beras (kg)</td><td>20</td><td>26</td><td>32</td><td>?</td><td>?</td></tr></table></div>
+<b>Pembahasan:</b> 26 − 20 = 6 dan 32 − 26 = 6, aturan +6. Kamis = <b>38 kg</b>, Jumat = <b>44 kg</b>.</div>
+
+<div class="box contoh"><b class="t">✏️ Contoh Soal 7 (tabel tabungan, berkurang)</b>
+<div class="tw"><table><tr><th>Hari</th><th>Senin</th><th>Selasa</th><th>Rabu</th><th>Kamis</th></tr><tr><td>Sisa (ribu rupiah)</td><td>95</td><td>87</td><td>79</td><td>?</td></tr></table></div>
+<b>Pembahasan:</b> 95 → 87 → 79, aturan −8. Kamis = 79 − 8 = <b>71 ribu rupiah</b>.</div>
+
+<div class="box contoh"><b class="t">✏️ Contoh Soal 8 (cerita kursi)</b>
+Baris 1 ada 8 kursi, baris 2 ada 12 kursi, baris 3 ada 16 kursi. Berapa kursi seluruhnya sampai baris 5?<br>
+<b>Pembahasan:</b> aturan +4, jadi baris 4 = 20 dan baris 5 = 24. Jumlah: 8 + 12 + 16 + 20 + 24 = <b>80 kursi</b>.</div>
+</section>
+
+<section class="s5" id="trik">
+<h2>🧠 Trik Mudah Ingat: “SAL”</h2>
+<div class="box trik"><b class="t">S – A – L</b>
+<b>S</b>elisih → <b>A</b>turan → <b>L</b>anjutkan<br>
+Cari <b>selisih</b> dulu, tentukan <b>aturan</b> (tambah atau kurang), baru <b>lanjutkan</b> polanya.</div>
+<div class="box ingat"><b class="t">🪜 Tangga naik, tangga turun</b>Pola membesar seperti <b>naik tangga</b> (angka makin besar, aturan tambah). Pola mengecil seperti <b>turun tangga</b> (angka makin kecil, aturan kurang).</div>
+<div class="box ingat"><b class="t">✅ Cek balik</b>Setelah mendapat jawaban, hitung mundur dengan aturan kebalikannya. Jika kembali ke bilangan sebelumnya, jawabanmu benar.</div>
+<div class="box salah"><b class="t">⚠️ Kesalahan yang sering terjadi</b>
+<ul><li>Menghitung selisih hanya sekali. Periksa dua kali supaya yakin selisihnya sama.</li><li>Tertukar antara tambah dan kurang. Lihat dulu: angkanya naik atau turun?</li><li>Lupa bahwa Gambar 4 dihitung dari Gambar 3, bukan dari Gambar 1.</li><li>Salah menjumlahkan saat soal meminta jumlah dua atau tiga bilangan pola. Tulis dulu semua bilangannya.</li></ul></div>
+</section>
+
+<section class="s1" id="latihan">
+<h2>🏆 Latihan Mandiri</h2>
+<p>Kerjakan dulu, lalu ketuk tulisan jawaban untuk memeriksa.</p>
+<h3>Latihan 1</h3>
+<div class="fig" data-c="4,7,10" data-s="sq"></div>
+<p>Berapa banyak kotak pada Gambar 5?</p>
+<details><summary>Lihat jawaban</summary>Aturan +3. Gambar 4 = 13, Gambar 5 = <b>16 kotak</b>.</details>
+<h3>Latihan 2</h3>
+<p>Pola: 78, 71, 64, 57, … Apa aturannya dan bilangan berikutnya?</p>
+<details><summary>Lihat jawaban</summary>Dikurangi 7. Bilangan berikutnya 57 − 7 = <b>50</b>.</details>
+<h3>Latihan 3</h3>
+<div class="fig" data-c="14,11,8" data-s="di"></div>
+<p>Berapa banyak belah ketupat pada Gambar 5?</p>
+<details><summary>Lihat jawaban</summary>Aturan −3. Gambar 4 = 5, Gambar 5 = <b>2 belah ketupat</b>.</details>
+<h3>Latihan 4</h3>
+<p>Pola: 3, 8, 13, 18, … Berapa jumlah tiga bilangan berikutnya?</p>
+<details><summary>Lihat jawaban</summary>Aturan +5. Tiga bilangan berikutnya 23, 28, 33. Jumlah: 23 + 28 + 33 = <b>84</b>.</details>
+</section>
+
+<footer>SD Negeri 1 Somosari · Matematika Kelas 4 · Semangat belajar! 🌟</footer>
+</div>
+<script>
+(function(){
+var COL={sq:"#2b7be4",ci:"#e63946",tr:"#2e9e5b",st:"#f2b705",di:"#8e44ad"},NM={sq:"kotak",ci:"lingkaran",tr:"segitiga",st:"bintang",di:"belah ketupat"};
+function shape(s,x,y){var c=COL[s],a='fill="'+c+'" stroke="#333" stroke-width=".6"';
+if(s=="sq")return'<rect x="'+(x-8)+'" y="'+(y-8)+'" width="16" height="16" '+a+'/>';
+if(s=="ci")return'<circle cx="'+x+'" cy="'+y+'" r="8.5" '+a+'/>';
+if(s=="tr")return'<polygon points="'+x+','+(y-9)+' '+(x-9)+','+(y+7)+' '+(x+9)+','+(y+7)+'" '+a+'/>';
+if(s=="di")return'<polygon points="'+x+','+(y-9)+' '+(x+8)+','+y+' '+x+','+(y+9)+' '+(x-8)+','+y+'" '+a+'/>';
+var p=[];for(var i=0;i<10;i++){var r=i%2?4:9.5,t=-Math.PI/2+i*Math.PI/5;p.push((x+r*Math.cos(t)).toFixed(1)+","+(y+r*Math.sin(t)).toFixed(1))}
+return'<polygon points="'+p.join(" ")+'" '+a+'/>'}
+document.querySelectorAll(".fig").forEach(function(el){
+var c=el.dataset.c.split(",").map(Number),s=el.dataset.s,b=el.dataset.b,mx=Math.max.apply(null,c),cols=mx<=6?3:mx<=12?4:5,rows=Math.ceil(mx/cols),cw=cols*24+12,gap=12,H=rows*24+12,out="";
+c.forEach(function(k,g){var x0=g*(cw+gap)+2;
+out+='<rect class="bx" x="'+x0+'" y="2" width="'+cw+'" height="'+H+'" rx="6" fill="none"'+(b==g?' stroke-dasharray="5 4"':'')+' stroke-width="1.4"/>';
+if(b==g){out+='<text x="'+(x0+cw/2)+'" y="'+(H/2+10)+'" text-anchor="middle" style="font-size:30px;font-weight:700">?</text>'}
+else for(var i=0;i<k;i++)out+=shape(s,x0+18+(i%cols)*24,2+18+Math.floor(i/cols)*24);
+out+='<text x="'+(x0+cw/2)+'" y="'+(H+18)+'" text-anchor="middle">Gambar '+(g+1)+'</text>'});
+var W=c.length*(cw+gap)+2;
+el.innerHTML='<svg viewBox="0 0 '+W+' '+(H+24)+'" width="'+W*1.25+'" role="img" aria-label="Pola gambar '+NM[s]+': '+c.map(function(k,g){return b==g?"?":k}).join(", ")+'">'+out+'</svg>'});
+})();
+</script>
+</body>
+</html>
