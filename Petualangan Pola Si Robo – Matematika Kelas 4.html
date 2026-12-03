@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petualangan Pola Si Robo – Matematika Kelas 4</title>
+<style>
+:root{--bg:#eef3fb;--card:#fff;--ink:#1d2433;--mut:#566074;--line:#d9e1ee;--pri:#2f6fd0;--ok:#1f9d55;--okl:#e2f6ea;--no:#d64545;--nol:#fde8e8;--svg:#fff;--st:#555;--hd:#e6efff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151f;--card:#1a2130;--ink:#e8edf6;--mut:#a3adc0;--line:#2c3649;--pri:#6ea5f5;--ok:#6fd09a;--okl:#17301f;--no:#f08a8a;--nol:#3b1f1f;--svg:#232c3f;--st:#9aa5ba;--hd:#1b2b44}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:14px}
+.top{background:linear-gradient(135deg,#2f6fd0,#8a49c9);color:#fff;border-radius:20px;padding:18px;text-align:center}
+.top h1{margin:4px 0;font-size:clamp(1.4rem,5vw,2rem)}
+.bot{font-size:3rem;display:inline-block;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;animation:pop .25s}
+input[type=text],textarea{width:100%;font:inherit;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.lv{border:0;border-radius:16px;padding:14px;color:#fff;text-align:left;font:inherit;cursor:pointer;min-height:96px}
+.lv b{display:block;font-size:1.05rem}.lv small{opacity:.92}
+.lv:active{transform:scale(.97)}
+.btn{border:0;background:var(--pri);color:#fff;font:inherit;font-weight:700;padding:12px 18px;border-radius:14px;cursor:pointer;min-height:48px}
+.btn.g{background:transparent;color:var(--pri);border:2px solid var(--pri)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;min-height:48px}
+.opt.on{border-color:var(--pri);background:var(--hd)}
+.opt.ok{border-color:var(--ok);background:var(--okl)}.opt.no{border-color:var(--no);background:var(--nol)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips .opt{width:auto;min-width:70px;text-align:center}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f2b705,#2e9e5b);transition:width .3s}
+.fb{border-radius:14px;padding:12px;margin:10px 0}.fb.ok{background:var(--okl)}.fb.no{background:var(--nol)}
+.fig{overflow-x:auto;text-align:center}.fig svg{max-width:100%;height:auto}
+.fig rect.bx{fill:var(--svg);stroke:var(--st)}.fig text{fill:var(--mut);font:12px system-ui,sans-serif}
+table{border-collapse:collapse;margin:8px auto}th,td{border:1px solid var(--line);padding:5px 10px;text-align:center;font-size:.95rem}th{background:var(--hd)}
+.tw{overflow-x:auto}.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.mut{color:var(--mut);font-size:.9rem}.big{font-size:2.2rem}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><div class="bot">🤖</div><h1>Petualangan Pola Si Robo</h1><div>Matematika Kelas 4 · Pola Gambar dan Pola Bilangan</div></div>
+<div id="app"></div>
+</div>
+<script>
+var $=function(s){return document.querySelector(s)};
+var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var COL={sq:"#2b7be4",ci:"#e63946",tr:"#2e9e5b",st:"#f2b705",di:"#8e44ad",en:"#f28c28"};
+function shp(s,x,y){var a='fill="'+COL[s]+'" stroke="#333" stroke-width=".6"';
+if(s=="sq")return'<rect x="'+(x-8)+'" y="'+(y-8)+'" width="16" height="16" '+a+'/>';
+if(s=="ci")return'<circle cx="'+x+'" cy="'+y+'" r="8.5" '+a+'/>';
+if(s=="tr")return'<polygon points="'+x+','+(y-9)+' '+(x-9)+','+(y+7)+' '+(x+9)+','+(y+7)+'" '+a+'/>';
+if(s=="di")return'<polygon points="'+x+','+(y-9)+' '+(x+8)+','+y+' '+x+','+(y+9)+' '+(x-8)+','+y+'" '+a+'/>';
+var p=[];for(var i=0;i<10;i++){var r=i%2?4:9.5,t=-Math.PI/2+i*Math.PI/5;p.push((x+r*Math.cos(t)).toFixed(1)+","+(y+r*Math.sin(t)).toFixed(1))}
+return'<polygon points="'+p.join(" ")+'" '+a+'/>'}
+function fig(f){if(!f)return"";var c=f[0],s=f[1],b=f[2],mx=Math.max.apply(null,c),cols=mx<=6?3:mx<=12?4:5,rows=Math.ceil(mx/cols),cw=cols*24+12,H=rows*24+12,o="";
+c.forEach(function(k,g){var x0=g*(cw+12)+2;
+o+='<rect class="bx" x="'+x0+'" y="2" width="'+cw+'" height="'+H+'" rx="6"'+(b===g?' stroke-dasharray="5 4"':'')+' stroke-width="1.4"/>';
+if(b===g)o+='<text x="'+(x0+cw/2)+'" y="'+(H/2+10)+'" text-anchor="middle" style="font-size:30px;font-weight:700">?</text>';
+else for(var i=0;i<k;i++)o+=shp(s,x0+18+(i%cols)*24,20+Math.floor(i/cols)*24);
+o+='<text x="'+(x0+cw/2)+'" y="'+(H+18)+'" text-anchor="middle">Gambar '+(g+1)+'</text>'});
+var W=c.length*(cw+12)+2;return'<div class="fig"><svg viewBox="0 0 '+W+' '+(H+24)+'" width="'+W*1.3+'" role="img" aria-label="Pola gambar">'+o+'</svg></div>'}
+function tab(h,r){return'<div class="tw"><table><tr>'+h.map(function(x){return"<th>"+E(x)+"</th>"}).join("")+'</tr><tr>'+r.map(function(x){return"<td>"+E(x)+"</td>"}).join("")+'</tr></table></div>'}
+var LV=[
+{id:"A",t:"pg",nm:"Pilihan Ganda",em:"🎯",c:"#2f6fd0",p:2,d:"Pilih 1 jawaban yang benar"},
+{id:"B",t:"pgk",nm:"PG Kompleks",em:"🧩",c:"#2e8b57",p:3,d:"Pilih 2 jawaban yang benar"},
+{id:"C",t:"bs",nm:"Benar / Salah",em:"⚖️",c:"#d9822b",p:2,d:"Tentukan benar atau salah"},
+{id:"D",t:"jd",nm:"Menjodohkan",em:"🔗",c:"#8a49c9",p:2,d:"Jodohkan dengan jawaban"},
+{id:"E",t:"is",nm:"Isian Singkat",em:"✏️",c:"#14908f",p:3,d:"Ketik jawabanmu"},
+{id:"F",t:"ur",nm:"Uraian",em:"📝",c:"#c0392b",p:8,d:"Dinilai oleh guru"}];
+var JO=["45","11","62","15","7"];
+var Q={
+A:[
+{n:1,q:"Banyak bintang pada Gambar 3 yang masih kosong adalah ...",f:[[9,7,0,3],"st",2],o:["4","5","6","8"],k:1,e:"Pola berkurang 2: 9, 7, 5, 3. Gambar 3 berisi 5 bintang."},
+{n:2,q:"Jika pola dilanjutkan, banyak belah ketupat pada Gambar 4 adalah ...",f:[[14,11,8],"di"],o:["3","4","5","6"],k:2,e:"Pola berkurang 3: 14, 11, 8, 5."},
+{n:3,q:"Banyak segitiga pada Gambar 4 adalah ...",f:[[10,8,6],"tr"],o:["4","5","3","2"],k:0,e:"Pola berkurang 2: 10, 8, 6, 4."},
+{n:4,q:"Banyak kotak pada Gambar 4 adalah ...",f:[[2,6,10],"sq"],o:["12","16","15","14"],k:3,e:"Pola bertambah 4: 2, 6, 10, 14."},
+{n:5,q:"Aturan pola bilangan 90, 82, 74, 66, ... adalah ...",o:["dikurangi 6","dikurangi 8","ditambah 8","dikurangi 9"],k:1,e:"90 − 82 = 8, jadi pola dikurangi 8."}],
+B:[
+{n:6,q:"Pilih 2 pernyataan yang benar tentang pola ini!",f:[[4,7,10],"sq"],o:["Setiap gambar bertambah 3 kotak.","Gambar 4 terdiri dari 14 kotak.","Gambar 5 terdiri dari 16 kotak.","Gambar 5 terdiri dari 15 kotak."],k:[0,2],e:"Pola +3: Gambar 4 = 13, Gambar 5 = 16 kotak."},
+{n:7,q:"Pilih 2 pernyataan yang benar tentang pola ini!",f:[[13,10,7],"st"],o:["Setiap gambar berkurang 2 bintang.","Gambar 4 terdiri dari 4 bintang.","Gambar 4 terdiri dari 5 bintang.","Gambar 5 terdiri dari 1 bintang."],k:[1,3],e:"Pola −3: Gambar 4 = 4, Gambar 5 = 1 bintang."},
+{n:8,q:"Pilih 2 pernyataan yang benar tentang pola ini!",f:[[5,9,13],"tr"],o:["Setiap gambar bertambah 5 segitiga.","Gambar 4 terdiri dari 17 segitiga.","Gambar 5 terdiri dari 21 segitiga.","Gambar 5 terdiri dari 20 segitiga."],k:[1,2],e:"Pola +4: Gambar 4 = 17, Gambar 5 = 21 segitiga."},
+{n:9,q:"Tabel penjualan beras Toko Pak Slamet. Pilih 2 pernyataan yang benar!",tb:[["Hari","Senin","Selasa","Rabu","Kamis","Jumat"],["Beras (kg)",20,26,32,"?","?"]],o:["Penjualan Kamis adalah 38 kg.","Penjualan bertambah 7 kg setiap hari.","Penjualan Jumat adalah 42 kg.","Penjualan Jumat adalah 44 kg."],k:[0,3],e:"Pola +6: Kamis = 38 kg, Jumat = 44 kg."},
+{n:10,q:"Tabel sisa tabungan Bima (ribu rupiah). Pilih 2 pernyataan yang benar!",tb:[["Hari","Senin","Selasa","Rabu","Kamis","Jumat"],["Sisa",95,87,79,"?","?"]],o:["Tabungan berkurang 8 ribu setiap hari.","Sisa tabungan Kamis adalah 71 ribu.","Sisa tabungan Kamis adalah 69 ribu.","Sisa tabungan Jumat adalah 61 ribu."],k:[0,1],e:"Pola −8: Kamis = 71, Jumat = 63."}],
+C:[
+{n:11,q:"Pola gambar ini bertambah 2 lingkaran pada setiap gambar berikutnya.",f:[[6,8,10],"ci"],k:true,e:"6, 8, 10 bertambah 2. Benar!"},
+{n:12,q:"Anto menjawab Gambar 4 terdiri dari 3 segitiga. Jawaban Anto sudah benar.",f:[[11,8,5],"tr"],k:false,e:"Pola −3, jadi Gambar 4 = 2 segitiga. Jawaban Anto salah."},
+{n:13,q:"Pola bilangan 24, 31, 38, 45, ... Sinta menjawab bilangan berikutnya 52. Jawaban Sinta sudah benar.",k:true,e:"Pola +7, jadi 45 + 7 = 52. Benar!"},
+{n:14,q:"Banyak kelereng Rian: minggu 1 = 18, minggu 2 = 24, minggu 3 = 30, minggu 4 = 36. Kelereng Rian bertambah 7 setiap minggu.",k:false,e:"Selisihnya 6, bukan 7. Pernyataan salah."},
+{n:15,q:"Air dalam tandon pukul 07.00 = 96 liter, 08.00 = 90, 09.00 = 84, 10.00 = 78. Air berkurang 6 liter setiap jam.",k:true,e:"96, 90, 84, 78 berkurang 6. Benar!"}],
+D:[
+{n:16,q:"Dua bilangan berikutnya dari pola 12, 15, 18, ... jika dijumlahkan hasilnya ...",k:0,e:"21 + 24 = 45."},
+{n:17,q:"Bilangan berikutnya dari pola 86, 80, 74, 68, ... adalah ...",k:2,e:"Pola −6: 68 − 6 = 62."},
+{n:18,q:"Gambar 4 dari pola bintang (Gambar 1 = 2, Gambar 2 = 5, Gambar 3 = 8) terdiri dari ... bintang.",k:1,e:"Pola +3: 8 + 3 = 11."},
+{n:19,q:"Gambar 4 dari pola kotak (Gambar 1 = 13, Gambar 2 = 11, Gambar 3 = 9) terdiri dari ... kotak.",k:4,e:"Pola −2: 9 − 2 = 7."},
+{n:20,q:"Gambar 4 dari pola lingkaran (Gambar 1 = 3, Gambar 2 = 7, Gambar 3 = 11) terdiri dari ... lingkaran.",k:3,e:"Pola +4: 11 + 4 = 15."}],
+E:[
+{n:21,q:"Berapa banyak segitiga pada Gambar 4?",f:[[1,3,5],"tr"],k:"7",e:"Pola +2: 1, 3, 5, 7."},
+{n:22,q:"Hasil panen jagung: hari 1 = 15 kg, hari 2 = 22 kg, hari 3 = 29 kg. Berapa jumlah hasil panen hari ke-4 dan ke-5 (kg)?",k:"79",e:"Pola +7: 36 + 43 = 79."},
+{n:23,q:"Berapa banyak bintang pada Gambar 5?",f:[[2,7,12],"st"],k:"22",e:"Pola +5: 2, 7, 12, 17, 22."},
+{n:24,q:"Pola 96, 88, 80, 72, ... Berapa hasil pengurangan bilangan pertama dengan bilangan ke-6?",k:"40",e:"Bilangan ke-6 = 56. 96 − 56 = 40."},
+{n:25,q:"Pola 9, 14, 19, 24, ... Berapa hasil penjumlahan bilangan ke-5 dan ke-6?",k:"63",e:"29 + 34 = 63."}],
+F:[
+{n:26,q:"Baris 1 ada 8 kursi, baris 2 ada 12 kursi, baris 3 ada 16 kursi, dan seterusnya. Berapa kursi seluruhnya sampai baris ke-5? Tulis caranya!",k:"Pola +4: 8, 12, 16, 20, 24. Jumlah = 80 kursi."},
+{n:27,q:"Pola bilangan 4, 9, 14, 19, ... Berapa jumlah tiga bilangan berikutnya? Tulis caranya!",k:"Pola +5: 24, 29, 34. Jumlah = 87."},
+{n:28,q:"Pola gambar segi enam ini: tulis aturan polanya dan banyak segi enam pada Gambar 4!",f:[[12,9,6],"en"],k:"Aturan: berkurang 3. Gambar 4 = 3 segi enam."},
+{n:29,q:"Jika pola dilanjutkan, berapa banyak belah ketupat pada Gambar 6? Tulis caranya!",f:[[3,5,7],"di"],k:"Pola +2: 3, 5, 7, 9, 11, 13. Gambar 6 = 13."},
+{n:30,q:"Pola bilangan 60, 55, 50, 45, ... Berapa hasil penjumlahan bilangan ke-5 dan ke-6? Tulis caranya!",k:"Pola −5: 40 dan 35. Jumlah = 75."}]};
+var S={nama:"",hasil:{},lv:null,i:0,res:[],sel:[],done:false,guru:false},DB=null,USR=null;
+function stars(p){return p>=.8?"⭐⭐⭐":p>=.5?"⭐⭐":p>0?"⭐":"💪"}
+function home(){var h='<div class="card"><b>Halo, teman hebat! 👋</b><p class="mut">Tulis namamu, lalu pilih jenis soal yang ingin kamu kerjakan lebih dulu. Boleh urut atau loncat-loncat!</p><input type="text" id="nm" maxlength="40" placeholder="Nama lengkap" value="'+E(S.nama)+'" autocomplete="off"></div><div class="grid">';
+LV.forEach(function(l,x){var r=S.hasil[l.id];h+='<button class="lv" style="background:'+l.c+'" data-i="'+x+'"><span class="big">'+l.em+'</span><b>Level '+l.id+': '+l.nm+'</b><small>'+l.d+' · 5 soal</small><br><small>'+(r?(l.t=="ur"?"✅ Terkirim ke guru":stars(r.s/r.m)+" "+r.s+"/"+r.m):"Belum dikerjakan")+'</small></button>'});
+h+='</div>';if(S.guru)h+='<p style="text-align:center"><button class="btn g" id="gb">🔒 Panel Guru</button></p>';
+$("#app").innerHTML=h;
+$("#nm").oninput=function(){S.nama=this.value};
+document.querySelectorAll(".lv").forEach(function(b){b.onclick=function(){if(!S.nama.trim()){$("#nm").focus();$("#nm").style.borderColor="#d64545";return}start(+b.dataset.i)}});
+if($("#gb"))$("#gb").onclick=panel}
+function start(x){S.lv=LV[x];S.i=0;S.res=[];S.sel=[];S.done=false;show()}
+function show(){var l=S.lv,qs=Q[l.id],q=qs[S.i],h='<div class="card"><div class="row"><b>'+l.em+' Level '+l.id+': '+l.nm+'</b><span class="mut">Soal '+(S.i+1)+' dari 5</span></div><div class="bar"><i style="width:'+(S.i/5*100)+'%"></i></div><p><b>'+q.n+'.</b> '+E(q.q)+'</p>'+fig(q.f)+(q.tb?tab(q.tb[0],q.tb[1]):"");
+if(l.t=="pg"||l.t=="pgk")q.o.forEach(function(o,x){h+='<button class="opt" data-x="'+x+'"><b>'+"ABCD"[x]+".</b> "+E(o)+'</button>'});
+if(l.t=="bs")h+='<div class="chips"><button class="opt" data-x="1">✅ Benar</button><button class="opt" data-x="0">❌ Salah</button></div>';
+if(l.t=="jd"){h+='<p class="mut">Pilih jawaban yang cocok:</p><div class="chips">';JO.forEach(function(o,x){h+='<button class="opt" data-x="'+x+'">'+E(o)+'</button>'});h+='</div>'}
+if(l.t=="is")h+='<input type="text" id="ia" inputmode="numeric" placeholder="Ketik jawabanmu" autocomplete="off">';
+if(l.t=="ur")h+='<textarea id="ia" rows="5" placeholder="Tulis cara dan jawabanmu di sini"></textarea>';
+h+='<div id="fb"></div><p><button class="btn" id="ck">'+(l.t=="ur"?"Kirim ke Guru":"Periksa")+'</button></p></div>';
+$("#app").innerHTML=h;S.sel=[];S.done=false;
+document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){if(S.done)return;var x=+b.dataset.x;
+if(l.t=="pgk"){var p=S.sel.indexOf(x);if(p>=0)S.sel.splice(p,1);else if(S.sel.length<2)S.sel.push(x);document.querySelectorAll(".opt").forEach(function(o){o.classList.toggle("on",S.sel.indexOf(+o.dataset.x)>=0)})}
+else{S.sel=[x];document.querySelectorAll(".opt").forEach(function(o){o.classList.toggle("on",+o.dataset.x==x)})}}});
+$("#ck").onclick=function(){S.done?next():check()}}
+function check(){var l=S.lv,q=Q[l.id][S.i],ok=false,pt=0,ans="";
+if(l.t=="pg"||l.t=="jd"){if(!S.sel.length)return;ok=S.sel[0]==q.k;pt=ok?l.p:0;ans=l.t=="pg"?"ABCD"[S.sel[0]]:JO[S.sel[0]]}
+else if(l.t=="bs"){if(!S.sel.length)return;ok=(S.sel[0]==1)==q.k;pt=ok?l.p:0;ans=S.sel[0]?"Benar":"Salah"}
+else if(l.t=="pgk"){if(S.sel.length<2){$("#fb").innerHTML='<div class="fb no">Pilih 2 jawaban dulu ya!</div>';return}
+var c=S.sel.filter(function(x){return q.k.indexOf(x)>=0}).length;ok=c==2;pt=c==2?l.p:0;ans=S.sel.map(function(x){return"ABCD"[x]}).sort().join("+")}
+else{var v=$("#ia").value.trim();if(!v)return;ans=v;
+if(l.t=="is"){ok=v.replace(/\D/g,"")==q.k;pt=ok?l.p:0}else{ok=null;pt=0}}
+S.res.push({n:q.n,j:ans,b:ok===null?-1:ok?1:0,s:pt});S.done=true;
+var fb=$("#fb");
+if(ok===null)fb.innerHTML='<div class="fb ok">📨 Jawabanmu tersimpan dan akan dinilai oleh guru. Hebat sudah berusaha!</div>';
+else fb.innerHTML='<div class="fb '+(ok?"ok":"no")+'"><b>'+(ok?"🎉 Benar! +"+pt+" poin":"😅 Belum tepat")+'</b><br>'+E(q.e)+(ok?"":"<br>Jawaban benar: "+E(l.t=="pg"?"ABCD"[q.k]:l.t=="pgk"?q.k.map(function(x){return"ABCD"[x]}).join(" dan "):l.t=="bs"?(q.k?"Benar":"Salah"):l.t=="jd"?JO[q.k]:q.k))+'</div>';
+document.querySelectorAll(".opt").forEach(function(o){var x=+o.dataset.x;
+if(l.t=="pg"||l.t=="jd"){if(x==q.k)o.classList.add("ok");else if(S.sel[0]==x)o.classList.add("no")}
+if(l.t=="pgk"){if(q.k.indexOf(x)>=0)o.classList.add("ok");else if(S.sel.indexOf(x)>=0)o.classList.add("no")}
+if(l.t=="bs"){if((x==1)==q.k)o.classList.add("ok");else if(S.sel[0]==x)o.classList.add("no")}});
+if($("#ia"))$("#ia").disabled=true;
+$("#ck").textContent=S.i==4?"Lihat Hasil 🏁":"Soal Berikutnya ➜"}
+function next(){S.i++;if(S.i<5)show();else finish()}
+function kode(d){try{return btoa(unescape(encodeURIComponent(JSON.stringify(d))))}catch(e){return""}}
+function finish(){var l=S.lv,s=S.res.reduce(function(a,r){return a+r.s},0),m=l.p*5,
+d={nama:S.nama.trim(),lv:l.id,s:s,m:m,j:S.res,t:Date.now()};S.hasil[l.id]=d;
+var h='<div class="card" style="text-align:center"><div class="big">'+(l.t=="ur"?"📨":stars(s/m))+'</div><h2>'+(l.t=="ur"?"Jawaban terkirim!":"Skormu "+s+" dari "+m)+'</h2><p>'+(l.t=="ur"?"Bu/Pak Guru akan menilai jawaban uraianmu.":s/m>=.8?"Luar biasa! Kamu jago pola! 🌟":s/m>=.5?"Bagus! Coba lagi supaya makin hebat 💪":"Jangan menyerah, belajar lagi yuk! 🚀")+'</p><p id="sv" class="mut">Menyimpan hasil…</p><button class="btn" id="bk">Kembali ke Menu</button></div>';
+$("#app").innerHTML=h;$("#bk").onclick=home;
+var kd=kode(d);
+function fallback(){$("#sv").innerHTML='Hasil belum bisa terkirim otomatis. Salin kode ini dan berikan ke guru:<br><textarea readonly rows="3" onclick="this.select()">'+E(kd)+'</textarea>'}
+if(DB){DB.collection("hasil").doc(d.nama.replace(/[^A-Za-z0-9]/g,"")+"-"+l.id+"-"+Date.now().toString(36)).set(d).then(function(){$("#sv").textContent="✅ Hasilmu sudah tersimpan untuk guru."},fallback)}else fallback()}
+/* ===== Panel Guru ===== */
+var ROWS=[];
+function agg(){var m={};ROWS.forEach(function(r){var k=r.nama.toLowerCase(),o=m[k]=m[k]||{nama:r.nama,L:{}};if(!o.L[r.lv]||r.t>o.L[r.lv].t)o.L[r.lv]=r});return Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return a.nama.localeCompare(b.nama)})}
+function urTot(o){var r=o.L.F;if(!r||!r.nilai)return null;return Object.keys(r.nilai).reduce(function(a,k){return a+(+r.nilai[k]||0)},0)}
+function tot(o){var t=0;"ABCDE".split("").forEach(function(x){if(o.L[x])t+=o.L[x].s});return t+(urTot(o)||0)}
+function panel(){var A=agg(),h='<div class="card"><div class="row"><b>🔒 Panel Guru</b><button class="btn g" id="bk">← Menu</button></div><p class="mut">'+ROWS.length+' hasil level dari '+A.length+' murid.</p><div class="row"><button class="btn" id="rf">🔄 Muat Ulang</button><button class="btn" id="cs">⬇️ Unduh CSV (buka di Excel / Google Sheets)</button></div></div>';
+h+='<div class="card"><b>📊 Rekap Nilai</b><div class="tw"><table><tr><th>Nama</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F (guru)</th><th>Total</th></tr>';
+A.forEach(function(o){h+='<tr><td>'+E(o.nama)+'</td>';"ABCDE".split("").forEach(function(x){h+='<td>'+(o.L[x]?o.L[x].s:"-")+'</td>'});var u=urTot(o);h+='<td>'+(o.L.F?(u==null?"belum":u):"-")+'</td><td><b>'+tot(o)+'</b></td></tr>'});
+h+='</table></div><p class="mut">Skor maksimal: A 10, B 15, C 10, D 10, E 15, F 40 (total 100).</p></div>';
+var st={};ROWS.forEach(function(r){if(r.lv=="F")return;r.j.forEach(function(j){var o=st[j.n]=st[j.n]||{b:0,n:0};o.n++;o.b+=j.b==1?1:0})});
+h+='<div class="card"><b>🔍 Analisis Butir Soal</b><p class="mut">Persentase murid yang menjawab benar. Merah = soal sulit (di bawah 50%).</p><div class="tw"><table><tr><th>No</th><th>Dijawab</th><th>% Benar</th></tr>';
+Object.keys(st).sort(function(a,b){return a-b}).forEach(function(n){var p=Math.round(st[n].b/st[n].n*100);h+='<tr><td>'+n+'</td><td>'+st[n].n+'</td><td style="color:'+(p<50?"#d64545":"inherit")+';font-weight:700">'+p+'%</td></tr>'});
+h+='</table></div></div><div class="card"><b>📝 Penilaian Uraian (kunci otomatis)</b><p class="mut">Skor 8 = cara dan jawaban benar; 6 = satu salah hitung; 4 = aturan pola benar; 2 = sudah mencoba; 0 = kosong.</p>';
+var any=0;ROWS.forEach(function(r,ri){if(r.lv!="F")return;r.j.forEach(function(j){any=1;var q=Q.F[j.n-26];h+='<div class="fb" style="background:var(--hd)"><b>'+E(r.nama)+' · Soal '+j.n+'</b><br>Jawaban: '+E(j.j)+'<br><span style="color:var(--ok)"><b>Kunci:</b> '+E(q.k)+'</span><div class="row" style="margin-top:6px">Nilai (0-8): <input type="text" inputmode="numeric" style="width:70px" class="nv" data-r="'+ri+'" data-n="'+j.n+'" value="'+((r.nilai&&r.nilai[j.n]!=null)?E(r.nilai[j.n]):"")+'"></div></div>'})});
+if(!any)h+='<p class="mut">Belum ada jawaban uraian.</p>';
+h+='</div><div class="card"><b>📥 Impor Kode Hasil Murid</b><p class="mut">Tempel kode dari murid yang hasilnya tidak terkirim otomatis.</p><textarea id="kd" rows="3"></textarea><p><button class="btn" id="im">Tambahkan</button></p></div>';
+$("#app").innerHTML=h;$("#bk").onclick=home;$("#rf").onclick=function(){load(panel)};$("#cs").onclick=csv;
+$("#im").onclick=function(){try{var d=JSON.parse(decodeURIComponent(escape(atob($("#kd").value.trim()))));if(d&&d.nama&&d.lv){ROWS.push(d);panel()}}catch(e){alert("Kode tidak valid")}};
+document.querySelectorAll(".nv").forEach(function(i){i.onchange=function(){var r=ROWS[+i.dataset.r],v=Math.max(0,Math.min(8,parseInt(i.value)||0));r.nilai=r.nilai||{};r.nilai[i.dataset.n]=v;i.value=v;
+if(r.id&&DB)DB.collection("hasil").doc(r.id).update({nilai:r.nilai}).catch(function(){})}})}
+function load(cb){cb=cb||function(){};if(!DB)return cb();var to=setTimeout(cb,10000);DB.collection("hasil").get().then(function(sn){clearTimeout(to);var l=ROWS.filter(function(r){return !r.id});ROWS=sn.docs.map(function(d){var x=d.data();x.id=d.id;return x}).concat(l);cb()},function(){clearTimeout(to);cb()})}
+function csv(){var L=["Nama","A","B","C","D","E","F (guru)","Total"],o=[L.join(",")];agg().forEach(function(a){var u=urTot(a);o.push(['"'+a.nama.replace(/"/g,'""')+'"'].concat("ABCDE".split("").map(function(x){return a.L[x]?a.L[x].s:""}),[u==null?"":u,tot(a)]).join(","))});
+claude.use("downloads").then(function(d){if(d)d.save({filename:"rekap-pola-gambar-bilangan.csv",data:"\ufeff"+o.join("\n")}).catch(function(){})})}
+home();
+if(window.claude&&claude.use){claude.use("db").then(function(d){DB=d});
+claude.use("user").then(function(u){USR=u;if(u&&u.canEdit)return u.canEdit().then(function(v){if(v){S.guru=true;if(!S.lv&&$("#nm"))home();load()}})})}
+</script>
+</body>
+</html>
