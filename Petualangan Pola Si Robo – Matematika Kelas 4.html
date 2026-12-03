@@ -111,11 +111,13 @@ var S={nama:"",hasil:{},lv:null,i:0,res:[],sel:[],done:false,guru:false},DB=null
 function stars(p){return p>=.8?"⭐⭐⭐":p>=.5?"⭐⭐":p>0?"⭐":"💪"}
 function home(){var h='<div class="card"><b>Halo, teman hebat! 👋</b><p class="mut">Tulis namamu, lalu pilih jenis soal yang ingin kamu kerjakan lebih dulu. Boleh urut atau loncat-loncat!</p><input type="text" id="nm" maxlength="40" placeholder="Nama lengkap" value="'+E(S.nama)+'" autocomplete="off"></div><div class="grid">';
 LV.forEach(function(l,x){var r=S.hasil[l.id];h+='<button class="lv" style="background:'+l.c+'" data-i="'+x+'"><span class="big">'+l.em+'</span><b>Level '+l.id+': '+l.nm+'</b><small>'+l.d+' · 5 soal</small><br><small>'+(r?(l.t=="ur"?"✅ Terkirim ke guru":stars(r.s/r.m)+" "+r.s+"/"+r.m):"Belum dikerjakan")+'</small></button>'});
-h+='</div>';if(S.guru)h+='<p style="text-align:center"><button class="btn g" id="gb">🔒 Panel Guru</button></p>';
+h+='</div><p style="text-align:center"><button class="btn g" id="gb">🔒 Panel Guru</button></p>';
 $("#app").innerHTML=h;
 $("#nm").oninput=function(){S.nama=this.value};
 document.querySelectorAll(".lv").forEach(function(b){b.onclick=function(){if(!S.nama.trim()){$("#nm").focus();$("#nm").style.borderColor="#d64545";return}start(+b.dataset.i)}});
-if($("#gb"))$("#gb").onclick=panel}
+$("#gb").onclick=function(){S.guru?load(panel):pin()}}
+var PIN="guru123";
+function pin(m){$("#app").innerHTML='<div class="card"><div class="row"><b>🔒 Masuk Panel Guru</b><button class="btn g" id="bk">← Menu</button></div><p class="mut">Masukkan kode guru.</p>'+(m?'<div class="fb no">'+m+'</div>':'')+'<input type="text" id="pn" autocomplete="off" placeholder="Kode guru"><p><button class="btn" id="pk">Masuk</button></p></div>';$("#bk").onclick=home;$("#pk").onclick=function(){if($("#pn").value.trim()==PIN){S.guru=true;load(panel)}else pin("Kode salah, coba lagi.")}}
 function start(x){S.lv=LV[x];S.i=0;S.res=[];S.sel=[];S.done=false;show()}
 function show(){var l=S.lv,qs=Q[l.id],q=qs[S.i],h='<div class="card"><div class="row"><b>'+l.em+' Level '+l.id+': '+l.nm+'</b><span class="mut">Soal '+(S.i+1)+' dari 5</span></div><div class="bar"><i style="width:'+(S.i/5*100)+'%"></i></div><p><b>'+q.n+'.</b> '+E(q.q)+'</p>'+fig(q.f)+(q.tb?tab(q.tb[0],q.tb[1]):"");
 if(l.t=="pg"||l.t=="pgk")q.o.forEach(function(o,x){h+='<button class="opt" data-x="'+x+'"><b>'+"ABCD"[x]+".</b> "+E(o)+'</button>'});
@@ -180,7 +182,7 @@ function csv(){var L=["Nama","A","B","C","D","E","F (guru)","Total"],o=[L.join("
 claude.use("downloads").then(function(d){if(d)d.save({filename:"rekap-pola-gambar-bilangan.csv",data:"\ufeff"+o.join("\n")}).catch(function(){})})}
 home();
 if(window.claude&&claude.use){claude.use("db").then(function(d){DB=d});
-claude.use("user").then(function(u){USR=u;if(u&&u.canEdit)return u.canEdit().then(function(v){if(v){S.guru=true;if(!S.lv&&$("#nm"))home();load()}})})}
+claude.use("user").then(function(u){USR=u;if(u&&u.canEdit)return Promise.all([u.isOwner(),u.canEdit()]).then(function(v){if(v[0]||v[1]){S.guru=true;load()}})})}
 </script>
 </body>
 </html>
