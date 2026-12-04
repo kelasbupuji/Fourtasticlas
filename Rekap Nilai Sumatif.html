@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Rekap Nilai Sumatif</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#e8f5ec;--cd:#fff;--tx:#14231a;--mu:#5a6f62;--bd:#cfe3d6;--pr:#15803d;--pt:#fff;--bad:#fde4e4;--bt:#b42318;--ok:#d4f1de;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a12;--cd:#15251b;--tx:#e6f2ea;--mu:#9fb8a8;--bd:#25402f;--pr:#4ade80;--pt:#06210f;--bad:#4a1c1c;--bt:#fca5a5;--ok:#15381f}}
+:root[data-theme="dark"]{--bg:#0d1a12;--cd:#15251b;--tx:#e6f2ea;--mu:#9fb8a8;--bd:#25402f;--pr:#4ade80;--pt:#06210f;--bad:#4a1c1c;--bt:#fca5a5;--ok:#15381f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260' fill='none' stroke='%2315803d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' opacity='.15'%3E%3Cpath d='M20 30q15-8 30 0v28q-15-8-30 0zM50 30q15-8 30 0v28q-15-8-30 0z'/%3E%3Cpath d='M150 62l30-30 10 10-30 30-14 4zM180 32l10 10'/%3E%3Cpath d='M60 152c-14-10-30 5-22 25 6 14 16 18 22 12 6 6 16 2 22-12 8-20-8-35-22-25zM60 152q2-12 10-16'/%3E%3Cpath d='M140 172l40-18 40 18-40 18zM160 182v16q20 10 40 0v-16M220 172v20'/%3E%3Cg transform='rotate(-20 130 107)'%3E%3Crect x='100' y='100' width='60' height='14' rx='2'/%3E%3Cpath d='M110 100v6M120 100v9M130 100v6M140 100v9M150 100v6'/%3E%3C/g%3E%3Ccircle cx='230' cy='80' r='3'/%3E%3Ccircle cx='20' cy='110' r='3'/%3E%3Ccircle cx='110' cy='230' r='3'/%3E%3C/svg%3E");color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{width:calc(100% - 32px);max-width:1068px;margin:14px auto 0;padding:18px 20px;border-radius:14px;background:linear-gradient(120deg,#14532d,#16a34a);position:relative;overflow:hidden}header>*{position:relative;z-index:1}header::after{content:"";position:absolute;right:10px;bottom:0;width:200px;height:118px;opacity:.3;pointer-events:none;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 130' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 120h200M30 120V60h160v60M20 60L110 22l90 38M95 120V88h30v32M48 78h22v18H48zM150 78h22v18h-22zM110 22V6l16 5-16 5'/%3E%3C/svg%3E") no-repeat right bottom/contain}h1{color:#fff;font-size:26px;margin:0;letter-spacing:.06em;font-weight:800}.tag{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#bbf7d0;font-weight:600;margin-top:1px}header p{margin:4px 0 0;color:#e7f8ec;font-size:13px}
+nav{display:flex;gap:6px;padding:10px 16px;max-width:1100px;margin:auto;overflow-x:auto}
+nav button{border:1px solid var(--bd);background:var(--cd);color:var(--tx);padding:8px 14px;border-radius:20px;cursor:pointer;white-space:nowrap;font:inherit}
+nav button.on{background:var(--pr);color:var(--pt);border-color:var(--pr)}
+main{max-width:1100px;margin:auto;padding:0 16px 40px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 8px}.mu{color:var(--mu);font-size:13px}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:7px 9px;max-width:100%}
+textarea{width:100%;min-height:120px}
+.b{background:var(--pr);color:var(--pt);border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit}
+.b.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}.x{background:none;border:0;color:var(--bt);cursor:pointer;font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--bd);padding:4px 6px;text-align:center;white-space:nowrap}
+th{background:var(--bg);font-size:12px}td.n,th.n{text-align:left;position:sticky;left:0;background:var(--cd);z-index:1}
+input.c{width:46px;text-align:center;padding:5px 2px;text-transform:uppercase}input.k{width:110px}input.w{width:60px}
+.lo{background:var(--bad);color:var(--bt);font-weight:600}.hi{background:var(--ok)}.empty{text-align:center;color:var(--mu);padding:24px}
+.ajp{position:fixed;left:0;right:0;bottom:0;max-height:62vh;overflow:auto;background:var(--cd);border-top:3px solid var(--pr);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));z-index:30;box-shadow:0 -6px 24px rgba(0,0,0,.25)}.ajp h3{font-size:13px;margin:12px 0 6px;color:var(--pr)}.ajf{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;border-radius:26px;padding:11px 18px;box-shadow:0 4px 14px rgba(0,0,0,.3)}.kb{display:flex;flex-wrap:wrap;gap:6px}button.aj{min-width:52px;padding:3px 6px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center}button.aj .ajt{font-size:22px;line-height:1.7}button.aj small{font-size:10px;color:var(--mu)}.ajo{font-size:26px;min-height:46px;padding:6px 10px;border:1px dashed var(--bd);border-radius:8px;margin:8px 0;line-height:1.9;word-break:break-all}input.k{width:150px}input.kw{width:240px}input.ci{width:130px;text-transform:none}input.cu{width:64px}@font-face{font-family:"AksaraJawa";src:url("/_blob/e77859587441f632dec1e5976bd2cda6") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+A980-A9DF,U+200C-200D,U+25CC}input.k,input.c,.ajt{font-family:"AksaraJawa","Noto Sans Javanese","Javanese Text",system-ui,sans-serif}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Javanese&display=swap"></head><body>
+<header><h1>REKAP NILAI SUMATIF</h1><p id="sub"></p></header>
+<nav id="nav"></nav><main id="app"></main>
+<button id="ajf" class="b ajf" onclick="ajT()" style="display:none">Aksara Jawa</button>
+<div id="ajp" class="ajp" style="display:none"><div class="row"><b>Papan Aksara Jawa</b><span style="flex:1"></span><button class="b g" onclick="ajT()">Tutup</button></div><p class="mu">Klik dulu kolom isian (kunci atau jawaban), lalu pilih aksara di bawah. Atau ketik tulisan latin dan sisipkan hasil alihaksaranya.</p><div class="row"><input id="ajl" placeholder="Ketik latin, mis. nganggo" oninput="ajc()" style="flex:1;min-width:180px"><label class="mu"><input type="checkbox" id="ajm" onchange="ajc()"> kapital = murda</label></div><div id="ajo" class="ajt ajo"></div><div class="row"><button class="b" onmousedown="event.preventDefault()" onclick="insT(document.getElementById('ajo').textContent)">Sisipkan hasil</button><span class="mu">e atau é = taling, ê atau x = pepet. Contoh: kêmbang</span></div><div class="mu" id="ajg"></div><div id="ajk"></div></div>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+const KEY='rekap-sas-v1',TIPE={pg:'Pilihan Ganda',pgk:'PG Kompleks (2 jawaban benar)',bs:'Benar/Salah',jodoh:'Menjodohkan',isian:'Isian Singkat',uraian:'Uraian'};
+const uid=()=>Math.random().toString(36).slice(2,8);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.info)S={info:{sekolah:'',kelas:'',sem:'',thn:'',kkm:70},murid:[],mapel:[],jw:{},tab:'kelas',cur:null};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const curM=()=>{let m=S.mapel.find(x=>x.id===S.cur)||S.mapel[0];if(m)S.cur=m.id;return m};
+const norm=(t,v)=>{v=String(v??'').replace(/[\u200b-\u200d\ufeff]/g,'').replace(/\s+/g,' ').trim().toUpperCase();if(t==='bs')return /^(B|BENAR|T|TRUE)$/.test(v)?'B':/^(S|SALAH|F|FALSE)$/.test(v)?'S':v;return t==='pgk'?[...new Set(v.replace(/[^A-D]/g,''))].sort().join(''):v};
+function skor(q,v){if(v===undefined||v==='')return 0;if(q.tipe==='uraian')return Math.min(Math.max(parseFloat(String(v).replace(',','.'))||0,0),q.bobot);const ks=q.tipe==='isian'?String(q.kunci).split('|'):[q.kunci];return ks.some(k=>norm(q.tipe,k)===norm(q.tipe,v))?q.bobot:0}
+const tot=m=>m.soal.reduce((a,q)=>a+q.bobot,0);
+function nilai(m,id){const t=tot(m);if(!t)return null;const a=(S.jw[m.id]||{})[id]||[];return Math.round(m.soal.reduce((s,q,i)=>s+skor(q,a[i]),0)/t*1000)/10}
+const fm=v=>v===null||v===undefined?'-':String(v).replace('.',',');
+function nav(){const T={kelas:'1. Kelas & Mapel',soal:'2. Kunci Soal',jawab:'3. Input Jawaban',rekap:'4. Rekap Nilai'};
+document.getElementById('nav').innerHTML=Object.keys(T).map(k=>`<button class="${S.tab===k?'on':''}" onclick="go('${k}')">${T[k]}</button>`).join('');
+document.getElementById('sub').textContent=subt()||'Isi identitas kelas di tab pertama'}
+function go(t){S.tab=t;save();render()}
+function render(){nav();LI=null;document.getElementById('app').innerHTML={kelas:pKelas,soal:pSoal,jawab:pJawab,rekap:pRekap}[S.tab]();const sh=S.tab==='soal'||S.tab==='jawab',p=document.getElementById('ajp');if(!sh)p.style.display='none';document.getElementById('ajf').style.display=sh&&p.style.display==='none'?'':'none'}
+const need=t=>`<div class="card empty">${t}</div>`;
+const sel=()=>`<div class="row"><b>Mata pelajaran:</b><select onchange="S.cur=this.value;save();render()">${S.mapel.map(m=>`<option value="${m.id}" ${m.id===S.cur?'selected':''}>${esc(m.nama)}</option>`).join('')}</select></div>`;
+
+function pKelas(){const i=S.info;return `<div class="card"><h2>Identitas</h2><p class="mu">Isi sesuai kebutuhan, semua kolom boleh dikosongkan. Dipakai di judul rekap dan hasil ekspor.</p><div class="row"><label>Sekolah <input style="width:220px" placeholder="Nama sekolah" value="${esc(i.sekolah)}" onchange="S.info.sekolah=this.value;save();nav()"></label>
+<label>Kelas <input style="width:100px" placeholder="mis. 4 atau VII" value="${esc(i.kelas)}" onchange="S.info.kelas=this.value;save();nav()"></label>
+<label>Semester <input style="width:120px" placeholder="mis. Ganjil" value="${esc(i.sem)}" onchange="S.info.sem=this.value;save();nav()"></label>
+<label>Tahun ajaran <input style="width:130px" placeholder="mis. 2026/2027" value="${esc(i.thn)}" onchange="S.info.thn=this.value;save();nav()"></label>
+<label>KKM <input type="number" style="width:70px" value="${i.kkm}" onchange="S.info.kkm=parseFloat(this.value)||0;save()"></label></div></div>
+<div class="card"><h2>Daftar murid</h2><p class="mu">Satu nama per baris. Bisa langsung paste dari Excel.</p>
+<textarea id="mur">${S.murid.map(m=>esc(m.nama)).join('\n')}</textarea>
+<div class="row"><button class="b" onclick="saveMurid()">Simpan daftar murid</button><span class="mu">${S.murid.length} murid</span></div></div>
+<div class="card"><h2>Mata pelajaran</h2><div class="row"><input id="nm" placeholder="mis. IPAS" onkeydown="if(event.key==='Enter')addMapel()"><button class="b" onclick="addMapel()">Tambah</button></div>
+${S.mapel.map(m=>`<div class="row"><span style="flex:1">${esc(m.nama)} <span class="mu">· ${m.soal.length} soal</span></span><button class="x" title="Hapus" onclick="delMapel('${m.id}')">✕</button></div>`).join('')||'<p class="mu">Belum ada mapel.</p>'}</div>
+<div class="card"><h2>Cadangan data</h2><p class="mu">Data tersimpan otomatis di browser ini. Salin teks di bawah untuk cadangan, atau tempel cadangan lama lalu klik Pulihkan.</p>
+<textarea id="bk" style="min-height:70px">${esc(JSON.stringify({info:S.info,murid:S.murid,mapel:S.mapel,jw:S.jw}))}</textarea>
+<div class="row"><button class="b g" onclick="restore()">Pulihkan dari teks</button><button class="b g" onclick="if(confirm('Hapus semua data?')){localStorage.removeItem('${KEY}');location.reload()}">Hapus semua</button></div></div>`}
+function saveMurid(){const L=document.getElementById('mur').value.split('\n').map(s=>s.trim()).filter(Boolean);S.murid=L.map((n,i)=>({id:S.murid[i]?S.murid[i].id:uid(),nama:n}));save();render()}
+function addMapel(){const v=document.getElementById('nm').value.trim();if(!v)return;const m={id:uid(),nama:v,soal:[]};S.mapel.push(m);S.cur=m.id;save();render()}
+function delMapel(id){if(!confirm('Hapus mapel ini beserta jawabannya?'))return;S.mapel=S.mapel.filter(m=>m.id!==id);delete S.jw[id];save();render()}
+function restore(){try{const d=JSON.parse(document.getElementById('bk').value);if(!d.info||!d.mapel)throw 0;Object.assign(S,{info:d.info,murid:d.murid||[],mapel:d.mapel,jw:d.jw||{}});save();render()}catch(e){alert('Teks cadangan tidak valid.')}}
+
+function pSoal(){const m=curM();if(!m)return need('Tambahkan mata pelajaran di tab Kelas dulu.');
+const H={pg:'A/B/C/D',pgk:'2 huruf, mis. A,C',bs:'B atau S',jodoh:'satu jodoh, mis. C',isian:'jawaban (alternatif pisah |)',uraian:'kata kunci, pisahkan koma'};
+return sel()+`<div class="card"><h2>Kunci jawaban ${esc(m.nama)}</h2><p class="mu">Pilihan ganda memakai opsi A–D. PG kompleks: 2 jawaban benar (mis. A,C). Benar/Salah: kunci B atau S. Menjodohkan: satu soal = satu kalimat = satu jodoh. Uraian: isi kata kunci sebagai panduan, skor diatur guru saat input jawaban (0 sampai bobot). Untuk Bahasa Jawa atau Aksara Jawa, pakai tombol Aksara Jawa di pojok kanan bawah.</p>
+<div class="row"><input id="an" type="number" min="1" value="10" style="width:70px"><select id="at">${Object.entries(TIPE).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><button class="b" onclick="addQ()">+ Tambah soal</button></div>
+<div class="sc"><table><tr><th>No</th><th>Jenis</th><th>Kunci</th><th>Bobot</th><th></th></tr>
+${m.soal.map((q,i)=>`<tr><td>${i+1}</td><td><select onchange="setQ(${i},'tipe',this.value,1)">${Object.entries(TIPE).map(([k,v])=>`<option value="${k}" ${q.tipe===k?'selected':''}>${v}</option>`).join('')}</select></td>
+<td><input class="k${q.tipe==='uraian'?' kw':''}" placeholder="${H[q.tipe]}" value="${esc(q.kunci)}" onchange="setQ(${i},'kunci',this.value)"></td>
+<td><input class="w" type="number" min="0" value="${q.bobot}" onchange="setQ(${i},'bobot',this.value)"></td><td><button class="x" onclick="delQ(${i})">✕</button></td></tr>`).join('')||'<tr><td colspan=5 class="mu">Belum ada soal.</td></tr>'}</table></div>
+<p class="mu">Total ${m.soal.length} soal · bobot ${tot(m)}</p></div>`}
+function addQ(){const m=curM(),n=Math.min(parseInt(document.getElementById('an').value)||0,100),t=document.getElementById('at').value;for(let i=0;i<n;i++)m.soal.push({tipe:t,kunci:'',bobot:1});save();render()}
+function setQ(i,f,v,r){const q=curM().soal[i];q[f]=f==='bobot'?Math.max(0,parseFloat(v)||0):v;save();if(r||f==='bobot')render()}
+function delQ(i){const m=curM();m.soal.splice(i,1);Object.values(S.jw[m.id]||{}).forEach(a=>a.splice(i,1));save();render()}
+
+function pJawab(){const m=curM();if(!m)return need('Tambahkan mata pelajaran di tab Kelas dulu.');
+if(!S.murid.length)return need('Isi daftar murid di tab Kelas dulu.');if(!m.soal.length)return sel()+need('Isi kunci soal di tab Kunci Soal dulu.');
+const J=S.jw[m.id]||{};
+return sel()+`<div class="card"><h2>Jawaban murid ${esc(m.nama)}</h2><p class="mu">Ketik huruf jawaban lalu Tab/Enter untuk pindah kolom. PG dan Benar/Salah (B/S) otomatis pindah setelah 1 huruf. PG kompleks: ketik 2 huruf, mis. AC. Uraian: ketik skor.</p>
+<div class="sc"><table><tr><th class="n">Nama</th>${m.soal.map((q,i)=>`<th title="${TIPE[q.tipe]}">${i+1}<br><small>${{pg:'PG',pgk:'PGK',bs:'B/S',jodoh:'JDH',isian:'ISI',uraian:'URA'}[q.tipe]}</small></th>`).join('')}<th>Nilai</th></tr>
+${S.murid.map(s=>`<tr><td class="n">${esc(s.nama)}</td>${m.soal.map((q,i)=>`<td><input class="c${q.tipe==='isian'?' ci':q.tipe==='uraian'?' cu':''}" placeholder="${q.tipe==='uraian'?'0-'+q.bobot:''}" title="${q.tipe==='uraian'?esc(q.kunci):''}" value="${esc((J[s.id]||[])[i]||'')}" onkeydown="if(event.key==='Enter'){event.preventDefault();nx(this)}" oninput="setA(this,'${s.id}',${i})"></td>`).join('')}<td id="n_${s.id}"><b>${fm(nilai(m,s.id))}</b></td></tr>`).join('')}
+<tr><td class="n"><small>% benar</small></td>${m.soal.map((q,i)=>`<td id="b_${i}"></td>`).join('')}<td></td></tr></table></div></div>${kwCard(m)}`}
+function nx(el){const n=el.parentElement.nextElementSibling;const i=n&&n.querySelector('input');if(i){i.focus();i.select()}}
+function setA(el,sid,i){const m=curM();((S.jw[m.id]=S.jw[m.id]||{})[sid]=S.jw[m.id][sid]||[])[i]=el.value;save();
+const t=m.soal[i].tipe,v=el.value.trim();if((t==='pg'&&/^[a-dA-D]$/.test(v))||(t==='bs'&&/^[bBsS]$/.test(v)))nx(el);refresh(m)}
+function refresh(m){S.murid.forEach(s=>{const c=document.getElementById('n_'+s.id);if(c)c.innerHTML='<b>'+fm(nilai(m,s.id))+'</b>'});
+m.soal.forEach((q,i)=>{const c=document.getElementById('b_'+i);if(!c)return;let f=0,b=0;S.murid.forEach(s=>{const v=((S.jw[m.id]||{})[s.id]||[])[i];if(v!==undefined&&v!==''){f++;if(skor(q,v)>=q.bobot)b++}});c.innerHTML=f?`<small>${Math.round(b/f*100)}%</small>`:''})}
+function pJ2(){const m=curM();if(m&&S.tab==='jawab')refresh(m)}
+
+function pRekap(){if(!S.murid.length||!S.mapel.length)return need('Lengkapi murid, mapel, kunci soal, dan jawaban dulu.');
+const kkm=S.info.kkm,M=S.mapel;
+const rows=S.murid.map(s=>{const v=M.map(m=>nilai(m,s.id));const ok=v.filter(x=>x!==null);const sum=ok.reduce((a,b)=>a+b,0);return{s,v,sum:Math.round(sum*10)/10,avg:ok.length?Math.round(sum/ok.length*10)/10:null}});
+const sorted=[...rows].sort((a,b)=>(b.avg??-1)-(a.avg??-1));rows.forEach(r=>r.rk=r.avg===null?'-':sorted.findIndex(x=>x.avg===r.avg)+1);
+const cl=v=>v===null?'':v<kkm?'lo':'';
+const col=i=>{const a=rows.map(r=>r.v[i]).filter(x=>x!==null);return a.length?{avg:Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10,max:Math.max(...a),min:Math.min(...a),t:a.filter(x=>x>=kkm).length+'/'+a.length}:null};
+const C=M.map((m,i)=>col(i));
+window._R={M,rows,C};window._tsv=['No\tNama\t'+M.map(m=>m.nama).join('\t')+'\tJumlah\tRata-rata\tPeringkat',...rows.map((r,i)=>[i+1,r.s.nama,...r.v.map(x=>x===null?'':String(x).replace('.',',')),String(r.sum).replace('.',','),r.avg===null?'':String(r.avg).replace('.',','),r.rk].join('\t'))].join('\n');
+return `<div class="card"><h2>Rekap Nilai Sumatif${S.info.kelas?' · Kelas '+esc(S.info.kelas):''}</h2><p class="mu">Nilai 0–100 per mapel. Merah = di bawah KKM (${kkm}).</p>
+<div class="sc"><table><tr><th>No</th><th class="n">Nama</th>${M.map(m=>`<th>${esc(m.nama)}</th>`).join('')}<th>Jumlah</th><th>Rata-rata</th><th>Rank</th></tr>
+${rows.map((r,i)=>`<tr><td>${i+1}</td><td class="n">${esc(r.s.nama)}</td>${r.v.map(x=>`<td class="${cl(x)}">${fm(x)}</td>`).join('')}<td>${fm(r.sum)}</td><td class="${cl(r.avg)}"><b>${fm(r.avg)}</b></td><td>${r.rk}</td></tr>`).join('')}
+<tr><th colspan=2 class="n">Rata-rata kelas</th>${C.map(c=>`<th>${c?fm(c.avg):'-'}</th>`).join('')}<th colspan=3></th></tr>
+<tr><th colspan=2 class="n">Tertinggi</th>${C.map(c=>`<th>${c?fm(c.max):'-'}</th>`).join('')}<th colspan=3></th></tr>
+<tr><th colspan=2 class="n">Terendah</th>${C.map(c=>`<th>${c?fm(c.min):'-'}</th>`).join('')}<th colspan=3></th></tr>
+<tr><th colspan=2 class="n">Tuntas (≥ KKM)</th>${C.map(c=>`<th>${c?c.t:'-'}</th>`).join('')}<th colspan=3></th></tr></table></div>
+<div class="row">${DL?'<button class="b" onclick="exXlsx()">Ekspor Excel (.xlsx)</button><button class="b" onclick="exPdf()">Ekspor PDF</button>':''}<button class="b g" onclick="cp()">Salin tabel untuk Excel</button><span class="mu" id="cpm"></span></div></div>`}
+function cp(){const m=document.getElementById('cpm');const done=()=>m.textContent='Tersalin. Tempel (Ctrl+V) di Excel atau Google Sheets.';
+try{navigator.clipboard.writeText(window._tsv).then(done,fb)}catch(e){fb()}
+function fb(){const t=document.createElement('textarea');t.value=window._tsv;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){m.textContent='Gagal menyalin otomatis.'}t.remove()}}
+let DL=null;try{window.claude&&window.claude.use('downloads').then(d=>{DL=d;if(d&&S.tab==='rekap')render()}).catch(()=>{})}catch(e){}
+const em=t=>{const e=document.getElementById('cpm');if(e)e.textContent=t};
+const ef=e=>em(e&&e.code==='declined'?'Ekspor dibatalkan.':e&&e.code==='host_unavailable'?'Perangkat ini tidak bisa menyimpan file. Buka di browser atau komputer.':'Ekspor gagal. Coba lagi.');
+const subt=()=>[S.info.sekolah,S.info.kelas&&'Kelas '+S.info.kelas,S.info.sem&&'Semester '+S.info.sem,S.info.thn&&'TA '+S.info.thn,S.info.kkm&&'KKM '+S.info.kkm].filter(Boolean).join(' - ');
+const fname=e=>['Rekap-Nilai-Sumatif',S.info.kelas&&'Kelas-'+S.info.kelas,S.info.sem,S.info.thn].filter(Boolean).join('-').replace(/[^\w.-]+/g,'-')+'.'+e;
+function tData(){const{M,rows,C}=window._R;const head=['No','Nama',...M.map(m=>m.nama),'Jumlah','Rata-rata','Rank'];
+const body=rows.map((r,i)=>[i+1,r.s.nama,...r.v.map(x=>x===null?'':x),r.sum,r.avg===null?'':r.avg,r.rk]);
+const st=(l,f)=>['',l,...C.map(c=>c?f(c):''),'','',''];
+return{head,body,foot:[st('Rata-rata kelas',c=>c.avg),st('Tertinggi',c=>c.max),st('Terendah',c=>c.min),st('Tuntas',c=>c.t)]}}
+async function exXlsx(){try{if(!window.XLSX)return em('Pustaka Excel belum termuat, coba lagi sebentar.');
+const T=tData(),wb=XLSX.utils.book_new();
+const ws=XLSX.utils.aoa_to_sheet([['REKAP NILAI SUMATIF'],[subt()],[],T.head,...T.body,...T.foot]);
+ws['!cols']=[{wch:5},{wch:28},...window._R.M.map(()=>({wch:12})),{wch:9},{wch:10},{wch:7}];
+XLSX.utils.book_append_sheet(wb,ws,'Rekap');const used=new Set(['Rekap']);
+S.mapel.forEach(m=>{const n=m.nama.replace(/[^\w ]/g,'').slice(0,26)||'Mapel';let k=n,i=2;while(used.has(k))k=n+' '+i++;used.add(k);
+const J=S.jw[m.id]||{};
+const a=[[m.nama+' - skor per soal'],[],['','Jenis',...m.soal.map(q=>TIPE[q.tipe])],['','Kunci',...m.soal.map(q=>q.kunci)],['','Bobot',...m.soal.map(q=>q.bobot),tot(m)],['No','Nama',...m.soal.map((q,i)=>i+1),'Skor','Nilai'],
+...S.murid.map((s,r)=>{const j=J[s.id]||[],sk=m.soal.map((q,i)=>skor(q,j[i]));return[r+1,s.nama,...sk,Math.round(sk.reduce((x,y)=>x+y,0)*10)/10,nilai(m,s.id)??'']})];
+const w=XLSX.utils.aoa_to_sheet(a);w['!cols']=[{wch:5},{wch:28}];XLSX.utils.book_append_sheet(wb,w,k)});
+const out=XLSX.write(wb,{type:'array',bookType:'xlsx'});
+await DL.save({filename:fname('xlsx'),data:new Blob([out])});em('Excel disimpan.')}catch(e){ef(e)}}
+async function exPdf(){try{if(!window.jspdf||!window.jspdf.jsPDF)return em('Pustaka PDF belum termuat, coba lagi sebentar.');
+const T=tData(),M=window._R.M,kkm=S.info.kkm,doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+const f=v=>v===''||v===null?'':String(v).replace('.',',');
+doc.setFontSize(14);doc.text('REKAP NILAI SUMATIF',14,14);doc.setFontSize(10);doc.text(subt(),14,20);
+doc.autoTable({startY:25,head:[T.head],body:T.body.map(r=>r.map(f)),foot:T.foot.map(r=>r.map(f)),showFoot:'lastPage',theme:'grid',
+styles:{fontSize:8,halign:'center',cellPadding:1.5},headStyles:{fillColor:[36,87,214]},footStyles:{fillColor:[238,241,247],textColor:20},columnStyles:{1:{halign:'left'}},
+didParseCell(d){if(d.section==='body'&&d.column.index>=2&&d.column.index<2+M.length){const v=parseFloat(String(d.cell.raw).replace(',','.'));if(!isNaN(v)&&v<kkm){d.cell.styles.textColor=[180,35,24];d.cell.styles.fontStyle='bold'}}}});
+let y=doc.lastAutoTable.finalY+10;doc.setFontSize(8);doc.text('Keterangan: nilai merah = di bawah KKM',14,y);y+=10;if(y>170){doc.addPage();y=20}
+doc.setFontSize(10);doc.text('Mengetahui,',20,y);doc.text('Kepala Sekolah',20,y+5);doc.text('Guru Kelas',230,y+5);doc.text('(................................)',20,y+25);doc.text('(................................)',230,y+25);
+await DL.save({filename:fname('pdf'),data:doc.output('arraybuffer')});em('PDF disimpan.')}catch(e){ef(e)}}
+let LI=null;
+document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.matches&&t.matches('input.k,input.c'))LI=t});
+function kwCard(m){const ur=m.soal.map((q,i)=>[q,i]).filter(x=>x[0].tipe==='uraian');if(!ur.length)return'';return `<div class="card"><h2>Kata kunci jawaban uraian</h2><p class="mu">Panduan menilai. Ketik skor di kolom jawaban, maksimal sesuai bobot.</p>${ur.map(([q,i])=>`<div style="margin:6px 0"><b>No ${i+1}</b> <span class="mu">(skor maksimal ${q.bobot})</span><div class="ajt">${q.kunci?esc(q.kunci):'<span class="mu">belum ada kata kunci</span>'}</div></div>`).join('')}</div>`}
+const U=h=>((h||'').match(/.{4}/g)||[]).map(x=>String.fromCharCode(parseInt(x,16))).join('');
+const AJC={h:'A9B2',n:'A9A4',c:'A995',r:'A9AB',k:'A98F',d:'A9A2',t:'A9A0',s:'A9B1',w:'A9AE',l:'A9AD',p:'A9A5',dh:'A99D',j:'A997',y:'A9AA',ny:'A99A',m:'A9A9',g:'A992',b:'A9A7',th:'A99B',ng:'A994'};
+const AJM={N:'A99F',K:'A991',T:'A9A1',S:'A9AF',P:'A9A6',G:'A993',B:'A9A8',C:'A996'};
+const AJV={a:'',i:'A9B6',u:'A9B8',e:'A9BA',o:'A9BAA9B4',x:'A9BC'},AJS={a:'A984',i:'A986',u:'A988',e:'A98C',o:'A98E',x:'A984A9BC'},COD={ng:'A981',r:'A982',h:'A983'};
+function ajw(w,mu){const T=[],vm={'é':'e','è':'e','ê':'x','ě':'x','ë':'x','x':'x'};let i=0;
+while(i<w.length){const ch=w[i],lc=ch.toLowerCase(),two=w.slice(i,i+2).toLowerCase(),v=vm[lc]||lc;
+if(['ng','ny','dh','th'].includes(two)){T.push({c:two});i+=2}
+else if('aiueo'.includes(v)||v==='x'){T.push({v});i++}
+else if(mu&&AJM[ch]){T.push({c:lc,m:AJM[ch]});i++}
+else if(AJC[lc]){T.push({c:lc});i++}
+else{T.push({o:ch});i++}}
+let o='',k=0,pv=false;const C=t=>U(t.m||AJC[t.c]);
+while(k<T.length){const t=T[k];
+if(t.o!==undefined){o+=t.o;k++;pv=false;continue}
+if(t.v){o+=U(AJS[t.v]);k++;pv=true;continue}
+const cl=[];while(k<T.length&&T[k].c)cl.push(T[k++]);
+let vt=k<T.length&&T[k].v?T[k++].v:null,kr=false;
+if(pv&&COD[cl[0].c]&&(cl.length>1||!vt)){o+=U(COD[cl[0].c]);cl.shift()}
+if(cl.length){
+if(cl.length===1&&vt==='x'&&(cl[0].c==='r'||cl[0].c==='l')){o+=U(cl[0].c==='r'?'A989':'A98A');pv=true;continue}
+o+=C(cl[0]);
+for(let j=1;j<cl.length;j++){const c=cl[j],last=j===cl.length-1;
+if(last&&vt&&c.c==='r'){if(vt==='x'){o+=U('A9BD');vt=null;kr=true}else o+=U('A9BF')}
+else if(last&&vt&&c.c==='y')o+=U('A9BE');
+else o+=U('A9C0')+C(c)}
+if(vt)o+=U(AJV[vt]);else if(!kr)o+=U('A9C0')}
+pv=!!vt||kr}
+return o}
+function aj(s,mu){return s.replace(/[A-Za-zéèêěëÉÈÊ]+|\d|[.,]/g,w=>/\d/.test(w)?String.fromCharCode(0xA9D0+ +w):w==='.'?U('A9C9'):w===','?U('A9C8'):ajw(w,mu))}
+const DS=[['A9B2','ha'],['A9A4','na'],['A995','ca'],['A9AB','ra'],['A98F','ka'],['A9A2','da'],['A9A0','ta'],['A9B1','sa'],['A9AE','wa'],['A9AD','la'],['A9A5','pa'],['A99D','dha'],['A997','ja'],['A9AA','ya'],['A99A','nya'],['A9A9','ma'],['A992','ga'],['A9A7','ba'],['A99B','tha'],['A994','nga']];
+const KG=[['Aksara dasar',DS],['Aksara murda',[['A99F','Na'],['A991','Ka'],['A9A1','Ta'],['A9AF','Sa'],['A9A6','Pa'],['A993','Ga'],['A9A8','Ba'],['A996','Ca']]],['Aksara swara',[['A984','A'],['A986','I'],['A988','U'],['A98C','E'],['A98E','O'],['A989','Rê'],['A98A','Lê']]],
+['Sandhangan',[['A9B6','wulu'],['A9B8','suku'],['A9BA','taling'],['A9B4','tarung'],['A9BAA9B4','taling tarung'],['A9BC','pepet'],['A981','cecak'],['A982','layar'],['A983','wignyan'],['A9C0','pangkon'],['A9BF','cakra'],['A9BE','pengkal'],['A9BD','keret'],['A9B7','wulu melik'],['A9B9','suku mendut'],['A9B5','tolong'],['A9BB','dirga mure']],h=>U('A98F')+U(h)],
+['Pasangan',DS.map(([h,c])=>['A9C0'+h,c]),h=>U('A9B2')+U(h)],
+['Angka dan tanda baca',[...Array.from({length:10},(_,i)=>['A9'+(0xD0+i).toString(16).toUpperCase(),String(i)]),['A9C8','lingsa (,)'],['A9C9','lungsi (.)'],['A9C1','rerenggan kiri'],['A9C2','rerenggan kanan'],['A9C7','pada pangkat'],['A9CF','pangrangkep']]]];
+document.getElementById('ajk').innerHTML=KG.map(([t,a,f])=>`<h3>${t}</h3><div class="kb">${a.map(([h,c])=>`<button class="aj" onmousedown="event.preventDefault()" onclick="insT(U('${h}'))"><span class="ajt">${(f||U)(h)}</span><small>${c}</small></button>`).join('')}</div>`).join('');
+document.getElementById('ajf').textContent=U('A9B2')+' Aksara Jawa';
+function ajc(){document.getElementById('ajo').textContent=aj(document.getElementById('ajl').value,document.getElementById('ajm').checked)}
+function ajT(){const p=document.getElementById('ajp'),o=p.style.display==='none';p.style.display=o?'':'none';document.getElementById('ajf').style.display=o?'none':''}
+function insT(s){const g=document.getElementById('ajg'),e=LI;if(!s)return;if(!e||!document.contains(e)){g.textContent='Klik dulu kolom isian yang ingin diisi aksara.';return}g.textContent='';const a=e.selectionStart??e.value.length,b=e.selectionEnd??a;e.value=e.value.slice(0,a)+s+e.value.slice(b);try{e.setSelectionRange(a+s.length,a+s.length)}catch(x){}e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}
+render();setTimeout(pJ2,0);
+</script></body></html>
