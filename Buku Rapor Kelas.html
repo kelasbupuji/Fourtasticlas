@@ -1,6 +1,10 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Buku Rapor Kelas</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* layout: kepala + tab, satu panel kerja; tabel nilai seperti leger */
 :root{--bg:#eef2f1;--card:#fff;--fg:#17262b;--mute:#58696e;--line:#cfdad8;--accent:#0d6b63;--on:#fff;--soft:#dcefeb;--bad:#b3261e;--gold:#f6e3a1;
@@ -38,6 +42,8 @@ td.l,th.l{text-align:left}td input{width:52px;text-align:center;padding:5px}
 @media print{nav,#msg,.noprint,header{display:none!important}body{background:#fff;color:#000}.card{border:0}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400;600;700&display=swap">
+</head>
+<body>
 <div class="wrap">
 <header class="row sp"><div><h1>Buku Rapor Kelas</h1><div class="mute" id="sub"></div></div><div id="status">Memuat data…</div></header>
 <nav id="nav"></nav><div id="msg" aria-live="polite"></div><main id="main"><div class="card">Memuat data…</div></main>
@@ -68,17 +74,55 @@ r.forEach((x,i)=>x.rank=x.akhir==null?null:i&&k(r[i-1])===k(x)?r[i-1].rank:i+1);
 const pred=n=>{if(n==null)return"–";if(n<S.kkm)return"D";const t=(100-S.kkm)/3;return n>=S.kkm+2*t?"A":n>=S.kkm+t?"B":"C"};
 const cell=n=>`<span class="${n!=null&&n<S.kkm?"low":""}">${f(n)}</span>`;
 /* --- penyimpanan --- */
-function localStore(){const K="bukurapor";let ok=true;return{
-label:"Tersimpan di browser ini",
-async load(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}},
-async put(){this.all()},async del(){this.all()},async cfg(){this.all()},
-all(){try{localStorage.setItem(K,JSON.stringify({S,L}));ok=true}catch(e){ok=false;throw e}}}}
-function dbStore(db,me){const root=db.doc("data/users/"+me+"/pengaturan"),col=root.collection("siswa");return{
-label:"Tersimpan di akun Anda",
-async load(){const c=await root.get(),q=await col.limit(1000).get();return{S:c.exists?JSON.parse(JSON.stringify(c.data())):null,L:q.docs.map(d=>JSON.parse(JSON.stringify(d.data())))}},
-put:s=>col.doc(s.id).set(s),del:id=>col.doc(id).delete(),cfg:()=>root.set(S)}}
+const KUNCI="bukurapor",enk=new TextEncoder();
+const b64=u=>{let t="";u=new Uint8Array(u);for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(t)};
+const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function buatKunci(sandi,salt){const k=await crypto.subtle.importKey("raw",enk.encode(sandi),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:310000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function sandikan(obj,key,salt){const iv=crypto.getRandomValues(new Uint8Array(12)),d=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enk.encode(JSON.stringify(obj)));return JSON.stringify({enc:1,salt:b64(salt),iv:b64(iv),data:b64(d)})}
+async function buka(box,key){return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(box.iv)},key,unb64(box.data))))}
+const isian=(id,t,ac)=>`<label>${t}<input id="${id}" type="password" autocomplete="${ac}" required></label>`;
+function gerbang(lama,proses,hapus){return new Promise(selesai=>{$("#nav").hidden=true;$("#status").textContent="Terkunci";
+main.innerHTML=`<form class="card" id="fkey" style="max-width:380px;margin-inline:auto;display:flex;flex-direction:column;gap:12px"><h2>${lama?"Masuk":"Buat kata sandi"}</h2>
+<div class="mute">${lama?"Masukkan kata sandi untuk membuka data rapor.":"Minimal 6 karakter. Catat baik-baik, karena sandi yang lupa tidak bisa dipulihkan."}</div>
+${isian("pw1","Kata sandi",lama?"current-password":"new-password")}${lama?"":isian("pw2","Ulangi kata sandi","new-password")}
+<div class="low" id="pwerr" role="alert"></div><button class="pri">${lama?"Masuk":"Simpan dan masuk"}</button>${lama?'<button type="button" class="danger" id="lupa">Lupa sandi: hapus semua data</button>':""}</form>`;
+$("#pw1").focus();
+if(lama)$("#lupa").onclick=async e=>{if(!twice(e.target))return;try{await hapus();mulai()}catch(x){$("#pwerr").textContent="Data gagal dihapus. Coba lagi."}};
+$("#fkey").onsubmit=async e=>{e.preventDefault();e.stopPropagation();const p=$("#pw1").value,err=t=>$("#pwerr").textContent=t,btn=$("#fkey .pri");
+if(!lama&&p.length<6)return err("Kata sandi minimal 6 karakter.");if(!lama&&p!==$("#pw2").value)return err("Ulangan kata sandi tidak sama.");
+btn.disabled=true;err("");try{const h=await proses(p);$("#nav").hidden=false;selesai(h)}catch(x){btn.disabled=false;err(x?.name==="OperationError"?"Kata sandi salah.":"Gagal membuka atau menyimpan data. Coba lagi.")}}})}
+function localStore(){let key,salt;return{
+label:"Tersimpan terenkripsi di browser ini",wait:150,lokal:true,
+async load(){if(!window.crypto?.subtle)throw new Error("tanpa enkripsi");const t=localStorage.getItem(KUNCI),raw=t?JSON.parse(t):null,lama=!!raw?.enc;
+return gerbang(lama,async p=>{const n=lama?unb64(raw.salt):crypto.getRandomValues(new Uint8Array(16)),k=await buatKunci(p,n);let data=raw;
+if(lama)data=await buka(raw,k);else if(raw)localStorage.setItem(KUNCI,await sandikan(raw,k,n));key=k;salt=n;return data},async()=>localStorage.removeItem(KUNCI))},
+async put(){await this.all()},async del(){await this.all()},async cfg(){await this.all()},
+async all(){localStorage.setItem(KUNCI,await sandikan({S,L},key,salt))},
+async ganti(lama,baru){const box=JSON.parse(localStorage.getItem(KUNCI));await buka(box,await buatKunci(lama,unb64(box.salt)));const n=crypto.getRandomValues(new Uint8Array(16)),k=await buatKunci(baru,n);key=k;salt=n;await this.all()}}}
+async function kunci(){flush();await chain;if(failed)return;ready=false;S={...DEF};L=[];edit=null;pick="";tab="ident";main.innerHTML="";$("#sub").textContent="";say("");mulai()}
+let diam=Date.now();["pointerdown","keydown","input","scroll"].forEach(n=>addEventListener(n,()=>diam=Date.now(),true));
+setInterval(()=>{if(ready&&store.lokal&&Date.now()-diam>9e5)kunci()},15000);
+addEventListener("beforeunload",e=>{if(pend.size){flush();e.preventDefault();e.returnValue=""}});
+function panelSandi(){main.insertAdjacentHTML("beforeend",`<div class="card"><h2>Kata sandi</h2><div class="form">${isian("pl","Sandi lama","current-password")}${isian("pb","Sandi baru (minimal 6 karakter)","new-password")}${isian("pu","Ulangi sandi baru","new-password")}</div><button id="ganti">Ganti kata sandi</button></div>`);
+$("#ganti").onclick=async()=>{const b=$("#pb").value;if(b.length<6)return say("Sandi baru minimal 6 karakter.");if(b!==$("#pu").value)return say("Ulangan sandi baru tidak sama.");flush();await chain;try{await store.ganti($("#pl").value,b);say("Kata sandi diganti.");render()}catch(e){say("Sandi lama salah atau penyimpanan gagal.")}}}
+function dbStore(db,me){const root=db.doc("data/users/"+me+"/pengaturan"),col=root.collection("siswa"),polos=x=>JSON.parse(JSON.stringify(x));let dk,induk;
+const aes=["encrypt","decrypt"],impor=raw=>crypto.subtle.importKey("raw",raw,"AES-GCM",false,aes);
+const kotak=async(obj,k)=>JSON.parse(await sandikan(obj,k,new Uint8Array(0)));
+/* kunci data acak dibungkus kunci sandi, sehingga ganti sandi cukup menulis satu dokumen */
+async function bungkus(mentah,sandi){const n=crypto.getRandomValues(new Uint8Array(16));return{salt:b64(n),kunci:await kotak(b64(mentah),await buatKunci(sandi,n))}}
+const bongkar=async(w,sandi)=>unb64(await buka(w.kunci,await buatKunci(sandi,unb64(w.salt))));
+const tulisCfg=async()=>root.set({enc:1,induk,isi:await kotak(S,dk)});
+return{label:"Tersimpan terenkripsi di akun Anda",lokal:true,
+async load(){if(!window.crypto?.subtle)throw new Error("tanpa enkripsi");const c=await root.get(),q=await col.limit(1000).get(),cfg=c.exists?polos(c.data()):null,docs=q.docs.map(d=>({id:d.id,d:polos(d.data())})),lama=!!cfg?.enc;
+return gerbang(lama,async p=>{let mentah,w,set=cfg;
+if(lama){mentah=await bongkar(cfg.induk,p);w=cfg.induk}else{mentah=crypto.getRandomValues(new Uint8Array(32));w=await bungkus(mentah,p)}
+const k=await impor(mentah);dk=k;induk=w;if(lama)set=await buka(cfg.isi,k);else await root.set({enc:1,induk:w,isi:await kotak(cfg||DEF,k)});
+const list=[];for(const{id,d}of docs){if(d.enc)list.push(await buka(d,k));else{list.push(d);await col.doc(id).set(await kotak(d,k))}}
+return{S:set,L:list}},async()=>{for(const{id}of docs)await col.doc(id).delete();await root.delete()})},
+put:async x=>col.doc(x.id).set(await kotak(x,dk)),del:id=>col.doc(id).delete(),cfg:tulisCfg,
+async ganti(lamaS,baru){const c=polos((await root.get()).data()),mentah=await bongkar(c.induk,lamaS),w=await bungkus(mentah,baru);await root.set({...c,induk:w});induk=w}}}
 const pend=new Map();let chain=Promise.resolve(),failed=false;
-function save(key,fn,wait=700){if(!ready)return;clearTimeout(pend.get(key)?.t);const job={fn};job.t=setTimeout(()=>run(key),wait);pend.set(key,job);$("#status").textContent="Menyimpan…"}
+function save(key,fn,wait=store?.wait??700){if(!ready)return;clearTimeout(pend.get(key)?.t);const job={fn};job.t=setTimeout(()=>run(key),wait);pend.set(key,job);$("#status").textContent="Menyimpan…"}
 function run(key){const j=pend.get(key);if(!j)return;clearTimeout(j.t);pend.delete(key);
 chain=chain.then(j.fn).then(()=>{failed=false},()=>{failed=true;say("Gagal menyimpan. Unduh cadangan di tab Pengaturan agar data tidak hilang, lalu coba ubah lagi.")}).then(()=>{if(!pend.size)$("#status").textContent=failed?"Belum tersimpan":store.label})}
 const flush=()=>[...pend.keys()].forEach(run);addEventListener("pagehide",flush);document.addEventListener("visibilitychange",()=>{if(document.hidden)flush()});
@@ -137,7 +181,7 @@ return`<div style="text-align:center"><h2>LAPORAN HASIL BELAJAR</h2><h3>${esc(S.
 <div style="margin-top:24px;text-align:right">${esc(S.tempatRapor||S.kab||"................")}, ${tgl(tglIso())}</div>
 <div class="row sp" style="margin-top:8px;text-align:center;align-items:flex-start">${[["Orang tua/wali","",null],["Kepala sekolah",S.kepsek,S.nipKepsek],["Wali kelas",S.wali,S.nipWali]].map(([j,n,nip])=>`<div>${j}<br><br><br><br>${esc(n||"(....................)")}${nip===null?"":"<br>NIP. "+esc(nip||"-")}</div>`).join("")}</div>`}
 function render(){$("#nav").innerHTML=TABS.map(([k,t])=>`<button data-tab="${k}" aria-current="${k===tab}">${t}</button>`).join("");
-$("#sub").textContent=[S.sekolah,S.kelas&&"Kelas "+S.kelas,"Semester "+S.semester,S.tahun].filter(Boolean).join(" · ");main.innerHTML=V[tab]()}
+$("#sub").textContent=[S.sekolah,S.kelas&&"Kelas "+S.kelas,"Semester "+S.semester,S.tahun].filter(Boolean).join(" · ");main.innerHTML=V[tab]();if(store.lokal){if(tab==="atur")panelSandi();$("#nav").insertAdjacentHTML("beforeend",'<button data-act="kunci">Kunci / keluar</button>')}}
 /* --- unduhan --- */
 async function unduh(filename,data){try{if(dl)await dl.save({filename,data});else if(!window.claude){const u=URL.createObjectURL(new Blob([data])),a=document.createElement("a");a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}else say("Unduhan tidak tersedia di tampilan ini.")}catch(e){if(e.code!=="declined")say("Berkas gagal diunduh. Coba lagi.")}}
 const slug=t=>String(t).replace(/[^\p{L}\p{N}]+/gu,"-").slice(0,60)||"siswa";
@@ -152,6 +196,7 @@ function contoh(){["Contoh Ayu","Contoh Bima","Contoh Citra","Contoh Dimas"].for
 function twice(b){if(b.dataset.sure)return true;b.dataset.sure=1;const t=b.textContent;b.textContent="Klik lagi untuk menghapus";setTimeout(()=>{delete b.dataset.sure;b.textContent=t},4000);return false}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!ready)return;if(b.dataset.tab){tab=b.dataset.tab;edit=null;render();return}
 const a=b.dataset.act;if(!a)return;const find=()=>L.find(s=>s.id===b.dataset.id);
+if(a==="kunci")return kunci();
 if(a==="tambah")edit={id:uid(),nilai:{},absen:{}};else if(a==="ubah")edit={...find()};else if(a==="batal")edit=null;
 else if(a==="nofoto"){edit.foto="";}
 else if(a==="hapus"){if(!twice(b))return;const id=edit.id;L=L.filter(s=>s.id!==id);save(id,()=>store.del(id),0);edit=null}
@@ -188,9 +233,10 @@ for(const k of["s","i","a"])o.absen[k]=Math.round(num(s.absen?.[k],366)||0);for(
 document.addEventListener("change",async e=>{const el=e.target;if(el.id==="mapel"){mi=+el.value;render()}else if(el.id==="pick"){pick=el.value;render()}
 else if(el.id==="ffoto"&&el.files[0]){const t=edit;try{t.foto=await kecilkan(el.files[0]);if(edit===t)$("#prev").innerHTML=foto(t,"big")}catch(x){say("Foto tidak bisa dibaca. Gunakan berkas JPG atau PNG.")}}
 else if(el.id==="restore"&&el.files[0])pulihkan(el.files[0])});
-(async()=>{try{if(window.claude){dl=await claude.use("downloads");const[db,user]=await Promise.all([claude.use("db"),claude.use("user")]),me=db&&user?await user.id():null;store=me?dbStore(db,me):localStore()}else store=localStore();
+async function mulai(){try{if(window.claude){dl=await claude.use("downloads");const[db,user]=await Promise.all([claude.use("db"),claude.use("user")]),me=db&&user?await user.id():null;store=me?dbStore(db,me):localStore()}else store=localStore();
 const d=await store.load();if(d){const c=clean(d);S=c.S;L=c.L}ready=true;$("#status").textContent=store.label;render()}
-catch(e){$("#status").textContent="Data tidak termuat";main.innerHTML='<div class="card">Data tersimpan tidak bisa dimuat. Periksa koneksi lalu muat ulang halaman.</div>'}})();
+catch(e){$("#status").textContent="Data tidak termuat";main.innerHTML='<div class="card">Data tersimpan tidak bisa dimuat. Periksa koneksi lalu muat ulang halaman.</div>'}}
+mulai();
 </script>
-
-</body></html>
+</body>
+</html>
