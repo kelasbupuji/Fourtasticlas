@@ -39,7 +39,7 @@ if(!S||!S.info)S={info:{sekolah:'',kelas:'',sem:'',thn:'',kkm:70},murid:[],mapel
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const curM=()=>{let m=S.mapel.find(x=>x.id===S.cur)||S.mapel[0];if(m)S.cur=m.id;return m};
 const norm=(t,v)=>{v=String(v??'').replace(/[\u200b-\u200d\ufeff]/g,'').replace(/\s+/g,' ').trim().toUpperCase();if(t==='bs')return /^(B|BENAR|T|TRUE)$/.test(v)?'B':/^(S|SALAH|F|FALSE)$/.test(v)?'S':v;return t==='pgk'?[...new Set(v.replace(/[^A-D]/g,''))].sort().join(''):v};
-function skor(q,v){if(v===undefined||v==='')return 0;if(q.tipe==='uraian')return Math.min(Math.max(parseFloat(String(v).replace(',','.'))||0,0),q.bobot);const ks=q.tipe==='isian'?String(q.kunci).split('|'):[q.kunci];return ks.some(k=>norm(q.tipe,k)===norm(q.tipe,v))?q.bobot:0}
+function skor(q,v){if(v===undefined||v==='')return 0;if(q.tipe==='uraian')return Math.min(Math.max(parseFloat(String(v).replace(',','.'))||0,0),q.bobot);if(q.tipe==='pgk'){const k=norm('pgk',q.kunci),a=norm('pgk',v);if(!k||a.length>k.length)return 0;const c=[...a].filter(x=>k.includes(x)).length;return Math.round(q.bobot*c/k.length*100)/100}if(q.tipe==='isian'){const ks=String(q.kunci).split('|'),a=norm('isian',v);if(ks.some(k=>norm('isian',k)===a))return q.bobot;const cl=x=>norm('isian',x).replace(/[\s.,;:!?'"()-]/g,''),A=cl(v);let best=0;ks.forEach(k=>{const K=cl(k);if(K&&A)best=Math.max(best,1-lev(A,K)/Math.max([...A].length,[...K].length))});return best>=(S.info.mirip||70)/100?Math.round(q.bobot/2*100)/100:0}const ks=q.tipe==='isian'?String(q.kunci).split('|'):[q.kunci];return ks.some(k=>norm(q.tipe,k)===norm(q.tipe,v))?q.bobot:0}
 const tot=m=>m.soal.reduce((a,q)=>a+q.bobot,0);
 function nilai(m,id){const t=tot(m);if(!t)return null;const a=(S.jw[m.id]||{})[id]||[];return Math.round(m.soal.reduce((s,q,i)=>s+skor(q,a[i]),0)/t*1000)/10}
 const fm=v=>v===null||v===undefined?'-':String(v).replace('.',',');
@@ -55,7 +55,7 @@ function pKelas(){const i=S.info;return `<div class="card"><h2>Identitas</h2><p 
 <label>Kelas <input style="width:100px" placeholder="mis. 4 atau VII" value="${esc(i.kelas)}" onchange="S.info.kelas=this.value;save();nav()"></label>
 <label>Semester <input style="width:120px" placeholder="mis. Ganjil" value="${esc(i.sem)}" onchange="S.info.sem=this.value;save();nav()"></label>
 <label>Tahun ajaran <input style="width:130px" placeholder="mis. 2026/2027" value="${esc(i.thn)}" onchange="S.info.thn=this.value;save();nav()"></label>
-<label>KKM <input type="number" style="width:70px" value="${i.kkm}" onchange="S.info.kkm=parseFloat(this.value)||0;save()"></label></div></div>
+<label>KKM <input type="number" style="width:70px" value="${i.kkm}" onchange="S.info.kkm=parseFloat(this.value)||0;save()"></label><label>Kemiripan isian minimal (%) <input type="number" min="1" max="100" style="width:70px" value="${i.mirip||70}" onchange="S.info.mirip=Math.min(100,Math.max(1,parseFloat(this.value)||70));save()"></label></div></div>
 <div class="card"><h2>Daftar murid</h2><p class="mu">Satu nama per baris. Bisa langsung paste dari Excel.</p>
 <textarea id="mur">${S.murid.map(m=>esc(m.nama)).join('\n')}</textarea>
 <div class="row"><button class="b" onclick="saveMurid()">Simpan daftar murid</button><span class="mu">${S.murid.length} murid</span></div></div>
@@ -71,14 +71,14 @@ function restore(){try{const d=JSON.parse(document.getElementById('bk').value);i
 
 function pSoal(){const m=curM();if(!m)return need('Tambahkan mata pelajaran di tab Kelas dulu.');
 const H={pg:'A/B/C/D',pgk:'2 huruf, mis. A,C',bs:'B atau S',jodoh:'satu jodoh, mis. C',isian:'jawaban (alternatif pisah |)',uraian:'kata kunci, pisahkan koma'};
-return sel()+`<div class="card"><h2>Kunci jawaban ${esc(m.nama)}</h2><p class="mu">Pilihan ganda memakai opsi A–D. PG kompleks: 2 jawaban benar (mis. A,C). Benar/Salah: kunci B atau S. Menjodohkan: satu soal = satu kalimat = satu jodoh. Uraian: isi kata kunci sebagai panduan, skor diatur guru saat input jawaban (0 sampai bobot). Untuk Bahasa Jawa atau Aksara Jawa, pakai tombol Aksara Jawa di pojok kanan bawah.</p>
+return sel()+`<div class="card"><h2>Kunci jawaban ${esc(m.nama)}</h2><p class="mu">Pilihan ganda memakai opsi A–D. PG kompleks: 2 jawaban benar (mis. A,C), bobot 2: benar satu = 1, benar dua = 2, salah semua atau kosong = 0. Benar/Salah: kunci B atau S. Isian singkat, bobot 2: sama dengan kunci = 2, mendekati kunci = 1, jauh atau kosong = 0 (batas kemiripan diatur di tab Kelas). Menjodohkan: satu soal = satu kalimat = satu jodoh. Uraian: isi kata kunci sebagai panduan, skor diatur guru saat input jawaban (0 sampai bobot). Untuk Bahasa Jawa atau Aksara Jawa, pakai tombol Aksara Jawa di pojok kanan bawah.</p>
 <div class="row"><input id="an" type="number" min="1" value="10" style="width:70px"><select id="at">${Object.entries(TIPE).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><button class="b" onclick="addQ()">+ Tambah soal</button></div>
 <div class="sc"><table><tr><th>No</th><th>Jenis</th><th>Kunci</th><th>Bobot</th><th></th></tr>
 ${m.soal.map((q,i)=>`<tr><td>${i+1}</td><td><select onchange="setQ(${i},'tipe',this.value,1)">${Object.entries(TIPE).map(([k,v])=>`<option value="${k}" ${q.tipe===k?'selected':''}>${v}</option>`).join('')}</select></td>
 <td><input class="k${q.tipe==='uraian'?' kw':''}" placeholder="${H[q.tipe]}" value="${esc(q.kunci)}" onchange="setQ(${i},'kunci',this.value)"></td>
 <td><input class="w" type="number" min="0" value="${q.bobot}" onchange="setQ(${i},'bobot',this.value)"></td><td><button class="x" onclick="delQ(${i})">✕</button></td></tr>`).join('')||'<tr><td colspan=5 class="mu">Belum ada soal.</td></tr>'}</table></div>
 <p class="mu">Total ${m.soal.length} soal · bobot ${tot(m)}</p></div>`}
-function addQ(){const m=curM(),n=Math.min(parseInt(document.getElementById('an').value)||0,100),t=document.getElementById('at').value;for(let i=0;i<n;i++)m.soal.push({tipe:t,kunci:'',bobot:1});save();render()}
+function addQ(){const m=curM(),n=Math.min(parseInt(document.getElementById('an').value)||0,100),t=document.getElementById('at').value;for(let i=0;i<n;i++)m.soal.push({tipe:t,kunci:'',bobot:t==='pgk'||t==='isian'?2:1});save();render()}
 function setQ(i,f,v,r){const q=curM().soal[i];q[f]=f==='bobot'?Math.max(0,parseFloat(v)||0):v;save();if(r||f==='bobot')render()}
 function delQ(i){const m=curM();m.soal.splice(i,1);Object.values(S.jw[m.id]||{}).forEach(a=>a.splice(i,1));save();render()}
 
@@ -208,5 +208,6 @@ doc.setFontSize(13);doc.text('Skor per nomor soal - '+m.nama,14,14);doc.setFontS
 doc.autoTable({startY:25,head:[D.head.map(f)],body:D.rows.map((r,i)=>[i+1,r.s.nama,...r.sk,r.jum,r.n].map(f)),foot:[['','Bobot',...m.soal.map(q=>q.bobot),tot(m),''].map(f),['','Rata-rata',...D.avg,'',''].map(f)],showFoot:'lastPage',theme:'grid',styles:{fontSize:fs,halign:'center',cellPadding:1},headStyles:{fillColor:[21,128,61]},footStyles:{fillColor:[232,245,236],textColor:20},columnStyles:{1:{halign:'left'}},
 didParseCell(d){if(d.section==='body'&&d.column.index>=2&&d.column.index<2+n&&d.cell.raw!==''){const v=parseFloat(String(d.cell.raw).replace(',','.')),b=m.soal[d.column.index-2].bobot;d.cell.styles.fillColor=v>=b?[212,241,222]:v===0?[253,228,228]:[254,243,199]}}});
 await DL.save({filename:fnm(m,'pdf'),data:doc.output('arraybuffer')});emj('PDF disimpan.')}catch(e){efj(e)}}
+function lev(a,b){const m=[...a],n=[...b];let p=Array.from({length:n.length+1},(_,i)=>i);for(let i=1;i<=m.length;i++){const c=[i];for(let j=1;j<=n.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(m[i-1]===n[j-1]?0:1));p=c}return p[n.length]}
 render();setTimeout(pJ2,0);
 </script></body></html>
