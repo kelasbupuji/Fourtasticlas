@@ -203,10 +203,13 @@ return`<div class="card"><h2>Penilaian</h2><div class="form">${inp("kkm","KKM","
 <div class="row" style="margin-top:14px"><button class="danger" data-act="reset">Hapus semua siswa</button></div></div>`}};
 const naHtml=c=>cell(c.na)+(c.na!=null&&!c.lengkap?"*":"");
 const wsum=()=>{const t=S.wNH+S.wSTS+S.wSAS;return t===100?"Total bobot NH, STS, dan SAS: 100%.":`Total bobot NH, STS, dan SAS: ${t}%. Disarankan 100%; perhitungan memakai perbandingannya.`};
-const gabung=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" dan "+a[a.length-1],kecil=t=>t.charAt(0).toLowerCase()+t.slice(1);
+const gabung=a=>a.length<2?a.join(""):a.length===2?a[0]+" serta "+a[1]:a.slice(0,-1).join(", ")+", serta "+a[a.length-1],kecil=t=>t.charAt(0).toLowerCase()+t.slice(1);
+/* tujuan bernilai tertinggi -> "menguasai"; tujuan bernilai terendah -> "perlu bimbingan" (maksimal 3 tujuan tiap kelompok bila nilainya sama) */
 function deskripsi(s,m){const t=tpOf(m);if(!t.length)return"";const h=mapelCalc(s,m).h,it=t.map((x,i)=>({x:String(x||"").trim()||"TP"+(i+1),v:h[i]})).filter(o=>o.v!=null);if(!it.length)return"";
-const mx=Math.max(...it.map(o=>o.v)),atas=mx>=S.kkm?it.filter(o=>o.v===mx).slice(0,3):[],bawah=it.filter(o=>o.v<S.kkm).sort((a,b)=>a.v-b.v).slice(0,3),n="Ananda "+s.nama;
-return[atas.length?`${n} sangat menguasai ${gabung(atas.map(o=>kecil(o.x)))}.`:"",bawah.length?`${n} perlu bimbingan dalam ${gabung(bawah.map(o=>kecil(o.x)))}.`:`${n} telah mencapai KKM pada seluruh tujuan pembelajaran yang dinilai.`].filter(Boolean).join(" ")}
+const mx=Math.max(...it.map(o=>o.v)),mn=Math.min(...it.map(o=>o.v)),n="Ananda "+s.nama,tulis=a=>gabung(a.slice(0,3).map(o=>kecil(o.x))),
+atas=it.filter(o=>o.v===mx),bawah=it.filter(o=>o.v===mn);
+if(mx===mn)return mx>=S.kkm?`${n} menguasai keterampilan ${tulis(atas)}.`:`${n} perlu bimbingan dalam ${tulis(bawah)}.`;
+return[mx>=S.kkm?`${n} menguasai keterampilan ${tulis(atas)}.`:"",`Perlu bimbingan dalam ${tulis(bawah)}.`].filter(Boolean).join(" ")}
 function raporHtml(s){const r=ranking(),x=r.find(y=>y.s===s),a=s.absen||{},b=BIO.filter(k=>k[0]!=="nama");
 const alamat=[S.alamatSek,S.desa,S.kec&&"Kec. "+S.kec,S.kab,S.prov,S.pos].filter(Boolean).join(", "),kontak=[S.telp&&"Telp. "+S.telp,S.email,S.web].filter(Boolean).join(" · ");
 const info=[["NPSN",S.npsn],["NSS",S.nss],["Kelas",S.kelas],["Fase",S.fase],["Semester",S.semester],["Tahun ajaran",S.tahun],["Wali kelas",S.wali],["Jumlah siswa",L.length]];
